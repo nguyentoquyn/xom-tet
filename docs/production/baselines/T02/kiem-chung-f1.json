@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Saigon",
+  "scope": "T02-F1 và T02-F2. Bản sửa nằm trong server/engine.js của mã chính. Kiểm thử gọi server/worker.js qua adapter SQLite cùng kiểu local.mjs, trên file SQLite tạm, không đụng xom-tet.sqlite. File này không ghi đè hash baseline/candidate trong kiem-chung.json.",
+  "command": "npm test",
+  "node": "v24.11.0",
+  "result": {
+    "pass": 13,
+    "fail": 0,
+    "suites": [
+      "normalizeLocation",
+      "SQLite adapter"
+    ]
+  },
+  "enginesSha256": "ae4435bbf0cb3305a95efa6092bea287f14132648562708bb0514207c41be114",
+  "workerSha256": "4b0ec9fd6fc6a07f8b94e65f81d0e1e51056cf0db36cb8bfc427d5db2e5e4d28",
+  "bundleSha256": "b80c811cfa33f5e22da318ef0e999ffa36aa54ca2eba43b290368cd12d2fcf3a",
+  "previousBundleSha256": {
+    "T01": "e3638241c34cb184c955b73f2b5ef624462cb8a09daa4a8128c587a8b7bc16a1",
+    "T02candidate": "03a0e85302768e1684f91aa0d6b6cf6f4cce958514ae6ae06f6ae316958d8def",
+    "catalogPrefixAfterUiDrift": "35c08251"
+  },
+  "bundleNote": "b80c811c… là mốc save sau khi T02-F1 vào mã chính. Bundle còn nhúng web/district-art.js và web/play-screen.css đã lệch khỏi T01 (T02-F3, O-3). Không dùng hash này làm mốc so sánh hình ảnh hoặc hiệu năng thay cho e3638241….",
+  "d1": {
+    "status": "pass",
+    "miniflare": "4.20260630.0",
+    "workerd": "1.20260630.1",
+    "compatibilityDate": "2026-06-01",
+    "bundle": "dist/server/index.js",
+    "singleLegacy": {
+      "statuses": [200, 200],
+      "stageInView": 2,
+      "coins": 31500,
+      "wood": 7,
+      "plotsOnDisk": true,
+      "oldStagePresent": false,
+      "firstReadRevisionDelta": 1,
+      "nextReadRevisionDelta": 0
+    },
+    "mixedLegacy": {
+      "statuses": [200, 200],
+      "stageInView": 2,
+      "plotsOnDisk": [true, true],
+      "secondStage": 1,
+      "modernPlayerUnchanged": true,
+      "firstReadRevisionDelta": 1,
+      "nextReadRevisionDelta": 0
+    }
+  },
+  "asserted": {
+    "singleLegacy": {
+      "freshLastSeen": true,
+      "parallelReads": 2,
+      "stageInView": 2,
+      "plotsOnDisk": true,
+      "savedPlot": "51:plain stage 2, decor lantern, open false",
+      "coins": 31500,
+      "wood": 7,
+      "firstReadRevisionDelta": 1,
+      "nextReadRevisionDelta": 0
+    },
+    "mixedLegacy": {
+      "oldPlayers": 2,
+      "currentPlayers": 1,
+      "plotsOnDisk": [true, true],
+      "modernPlayerUnchanged": true,
+      "modernPlots": ["51:plain", "92:plain"],
+      "firstReadRevisionDelta": 1,
+      "nextReadRevisionDelta": 0
+    },
+    "parallelOpen": {
+      "stake": 5000,
+      "revisionDelta": 1,
+      "coins": 95000,
+      "statuses": [200, 400]
+    },
+    "parallelCancelSameOperation": {
+      "revisionDelta": 1,
+      "coins": 100000,
+      "match": null
+    },
+    "parallelCancelDifferentOperation": {
+      "stake": 10000,
+      "revisionDelta": 1,
+      "coins": 100000,
+      "match": null
+    },
+    "expiredLobby": {
+      "parallelReads": 2,
+      "revisionDelta": 1,
+      "coins": 100000,
+      "nextReadRevisionDelta": 0
+    },
+    "soloStart": {
+      "status": 400,
+      "message": "Ván góp xu cần ít nhất hai người.",
+      "savedRowIdentical": true
+    },
+    "parallelBuildAndWardrobe": {
+      "revisionDelta": 2,
+      "stage": 1,
+      "outfit": "ao-dai-jade"
+    },
+    "parallelBuild": {
+      "revisionDelta": 1,
+      "stage": 1
+    }
+  }
+}

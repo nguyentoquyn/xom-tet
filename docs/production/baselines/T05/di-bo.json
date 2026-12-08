@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Asia/Saigon",
+  "task": "O-5. Giải thích vì sao đi chậm hơn đứng sau khi WebGL không present, và chỉ sửa chi phí lặp nếu đo chỉ đúng một chỗ an toàn.",
+  "cause": "Đi chậm hơn đứng vì mỗi nhịp PRE_STEP lúc đang đi làm thêm việc mà lúc đứng không làm. movement.tick dừng xếp nextFrame khi đứng. paintWalker của người chơi return sớm khi khóa tư thế không đổi: 10 giây đứng có paintAvatar = 0. Lúc đi, khóa thân-áo-nhịp-hướng đổi gần như mỗi khung, paintWalker vẽ thật (clearRect canvas 128×196 rồi drawImage từ frameCache). positionWalker ghi style.left gần như mỗi khung đi; top không đổi vì y giữ 72. camera.follow không phải phần tạo khoảng cách đó: mẫu đi qua lại trước khi sửa có cameraTransformChanges = 0 mà mean vẫn 14,67 ms so với đứng 8,92 ms. Trace 3 giây trước khi sửa, cùng cảnh, WebGL present = 0: GPUTask 512,2 ms lúc đứng lên 1874,2 ms lúc đi; Paint 14,2 lên 52,8; Layout 12,5 lên 43,7. Profile CPU 3 giây đi: khoảng 65% idle, 27,9% (program). JS nóng nhất là getter clientHeight 52,4 ms, positionWalker 16,8 ms, drawImage 11,5 ms, clearRect 11,3 ms, paint khách 11,2 ms, updateLocationHint 8,2 ms. Không đủ 20 ms JS mỗi khung. Phần lệch khung nằm ở GPU và composite của avatar đang đổi tư thế, cùng lớp map. Không gỡ bóng, mưa, vũng, đèn, và không sửa walker-art.js.",
+  "secondaryCostsFixed": "Ba chi phí lặp đếm được, nhỏ hơn khoảng cách GPU: (1) scaleY, width, strideSpeed và distance đọc map.clientWidth/clientHeight mỗi lần. Đứng 10 giây: 2034 lần mỗi loại, chủ yếu updateLocationHint khoảng mỗi 36 ms. Đi qua lại: 2788. Đi bám camera: 2437. Cache kích thước, ResizeObserver cập nhật; công thức va chạm và vận tốc giữ nguyên. Sau sửa mọi cửa sổ đều 0 lần đọc. (2) --horizon-shift đặt trên #map mỗi lần camera sơn (155 lần / 10 giây khi bám) làm invalid style của con cháu. Chuyển sang transform của .world-distance, chỉ ghi khi chuỗi đổi. horizonVarChanges sau sửa = 0. (3) updateLocationHint lúc đang đi: ready đòi hỏi không đi, nên các khung sau khung đầu chỉ lặp tìm khoảng cách. Bỏ qua sau lần xóa gợi ý đầu. z-index, --person-height và chấm minimap chỉ ghi khi chuỗi đổi.",
+  "reverted": "Đã thử đưa người chơi bằng translate3d và left/top = 0%, rồi hoàn lại. Lượt 18:10, máy còn tương đối, JSON đã bị lượt sau ghi đè: đứng n 1074, mean 9,30 ms, p50 7, p95 20,9, max 187,1. Đi qua lại n 422, mean 23,42, p50 14, p95 55,6, max 193,9, x 30,788 → 25,879. Bám camera n 584, mean 17,08, p50 7, p95 48,6, max 236, x 86,73 → 27,60. Đứng có p95 thấp hơn mẫu trước, nhưng đi qua lại tệ hơn mean 14,67 / p95 34,7. Các lượt sau còn chậm hơn. Giữ left/top theo phần trăm. Stylesheet vẫn translate(-50%, -100%). Chân khớp: mẫu mã cuối dx khoảng −0,00002 đến −0,0004 điểm phần trăm, dy khoảng −0,00017.",
+  "notClaimed": "Không đạt p95 ≤ 20 ms. Không khóa 60 Hz. p50 đứng = 7 ms là một nhịp của màn 143 Hz. Máy này không tái hiện mean đi 30,77 ms / p95 69,4 ms của kiem-chung.json: mẫu trước lúc máy rảnh, đi đủ tốc độ, mean chỉ 14,67 ms và 16,47 ms. Các cửa sổ sau sửa trên máy này chậm hơn mẫu trước đó, không được đọc là đã nhanh hơn. Bài đã công bố đi khoảng 3% trong 10 giây. Mẫu đủ tốc độ ở đây khoảng 6%/giây khi khung không bị nghẽn.",
+  "p95Method": "Khoảng cách giữa các nhịp nextFrame, đồng hồ rAF cùng cửa sổ với PRE_STEP. Sắp tăng dần, lấy phần tử ceil(0,95 × n) đánh số từ 1. Không phải mẫu khóa 60 Hz. Số p95 trong pairedBefore và after.final giữ đúng giá trị probe trả về, kể cả phần thập phân của performance.now.",
+  "publishedFromKiemChung": {
+    "file": "docs/production/baselines/T05/kiem-chung.json",
+    "bundleAfterSha256": "78a720f520817a6a8d1ba78581b0ae26350a6a9a0465534dce3b8dc340ddf9ae",
+    "intelUhd": {
+      "standing10s": {"rendererRender": 0, "clockN": 1039, "clockMeanMs": 9.62, "clockP50Ms": 7, "clockP95Ms": 27.7},
+      "walking10s": {"rendererRender": 0, "clockN": 325, "clockMeanMs": 30.77, "clockP50Ms": 27.7, "clockP95Ms": 69.4, "avatarLeft": "36% → 33.102%", "sceneId": "51-plain-0"}
+    },
+    "rtx3050": {
+      "standing10s": {"clockN": 1290, "clockMeanMs": 7.75, "clockP50Ms": 7, "clockP95Ms": 13.9},
+      "walking10s": {"clockN": 802, "clockMeanMs": 12.47, "clockP50Ms": 7.1, "clockP95Ms": 27.7, "avatarLeft": "36% → 33.45%", "sceneId": "51-plain-0"}
+    }
+  },
+  "machineThisSession": {
+    "mode": "windowed",
+    "headless": false,
+    "flag": "--force-low-power-gpu",
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "devicePixelRatio": 1.25,
+    "screenCSS": [2048, 1152],
+    "inner": [2034, 1058],
+    "map": [2663, 1498],
+    "view": [2002, 918],
+    "canvas": [1600, 900],
+    "scene": "51-plain-0",
+    "weather": "clear",
+    "avatars": 5,
+    "database": "TET_DB = %TEMP%\\xom-tet-o5-dibo.sqlite. Không ghi D:\\Game\\development\\Xom-Tet-Oi\\xom-tet.sqlite. LastWriteTime file thật vẫn 2026-12-07T23:55:55.6272519+07:00."
+  },
+  "pairedBefore": {
+    "when": "Trước các sửa của lượt này. Intel UHD, trời quang, hidden không bị ghi ở file này. WebGL drawArrays, drawElements, texImage2D, texSubImage2D, clear đều 0.",
+    "standing10s": {
+      "clockN": 1119,
+      "clockMeanMs": 8.924218051831993,
+      "clockP50Ms": 7,
+      "clockP95Ms": 27.600000000002183,
+      "clockMaxMs": 111.20000000000073,
+      "avatarLeft": "31.454%",
+      "paintDraws": 874,
+      "paintAvatar": 0,
+      "paintNpc": 874,
+      "avatarLeftChanges": 0,
+      "avatarTopChanges": 0,
+      "cameraTransformChanges": 0,
+      "clientWidthReads": 2034,
+      "clientHeightReads": 2034
+    },
+    "pingpong10s": {
+      "clockN": 681,
+      "clockMeanMs": 14.674155653450805,
+      "clockP50Ms": 13.799999999999272,
+      "clockP95Ms": 34.70000000000073,
+      "clockMaxMs": 145.79999999999927,
+      "avatarLeft": "31.454% → 26.788%",
+      "paintDraws": 1243,
+      "paintAvatar": 507,
+      "paintNpc": 736,
+      "avatarLeftChanges": 694,
+      "avatarTopChanges": 0,
+      "cameraTransformChanges": 0,
+      "horizonVarChanges": 0,
+      "clientWidthReads": 2788,
+      "clientHeightReads": 2788,
+      "note": "Đi qua lại trong vùng chết của camera. Không có transform camera."
+    },
+    "tracking10s": {
+      "clockN": 607,
+      "clockMeanMs": 16.474794069192754,
+      "clockP50Ms": 13.899999999997817,
+      "clockP95Ms": 34.79999999999927,
+      "clockMaxMs": 104.20000000000073,
+      "avatarLeftEnd": "21.227%",
+      "avatarLeftLog": "86.256% → 21.227%",
+      "paintDraws": 1195,
+      "paintAvatar": 458,
+      "paintNpc": 737,
+      "avatarLeftChanges": 609,
+      "avatarTopChanges": 0,
+      "cameraTransformChanges": 155,
+      "horizonVarChanges": 310,
+      "horizonVarNote": "310 đếm đôi: hook setProperty và MutationObserver cùng thấy --horizon-shift. mapSetProperty --horizon-shift = 155.",
+      "clientWidthReads": 2437,
+      "clientHeightReads": 2437,
+      "sceneId": "51-plain-0"
+    }
+  },
+  "after": {
+    "bundleSha256": "8bbeba46b651b7b5a96c3f960b7e3dbef7b1d98a82a466fbd236b087d589bfc7",
+    "code": "Cache kích thước, parallax không gắn trên #map, gợi ý bỏ qua khi đang đi, left/top phần trăm chỉ ghi khi chuỗi đổi. Không còn translate3d trên avatar.",
+    "finalWindow": {
+      "when": "18:24, cửa sổ mã cuối đỡ nặng hơn trong hai lượt. CPU máy lúc mở probe khoảng 29%. hidden false. WebGL đều 0. scene 51-plain-0.",
+      "standing10s": {
+        "clockN": 873,
+        "clockMeanMs": 11.454753722794958,
+        "clockP50Ms": 7,
+        "clockP95Ms": 34.70000000000073,
+        "clockMaxMs": 389,
+        "x": "30.2136 → 30.2136",
+        "paintDraws": 779,
+        "paintAvatar": 0,
+        "paintNpc": 779,
+        "avatarLeftChanges": 0,
+        "avatarTopChanges": 0,
+        "avatarTransformChanges": 0,
+        "cameraTransformChanges": 0,
+        "horizonTransformChanges": 0,
+        "horizonVarChanges": 0,
+        "clientWidthReads": 0,
+        "clientHeightReads": 0,
+        "placeDx": -0.000024167703248423322,
+        "placeDy": -0.0001665905528938083
+      },
+      "pingpong10s": {
+        "clockN": 403,
+        "clockMeanMs": 24.710918114143922,
+        "clockP50Ms": 20.799999999999272,
+        "clockP95Ms": 62.39999999999782,
+        "clockMaxMs": 284.7999999999993,
+        "x": "30.2136 → 25.1494",
+        "paintDraws": 994,
+        "paintAvatar": 361,
+        "paintNpc": 633,
+        "avatarLeftChanges": 416,
+        "avatarTopChanges": 0,
+        "avatarTransformChanges": 0,
+        "cameraTransformChanges": 0,
+        "horizonVarChanges": 0,
+        "clientWidthReads": 0,
+        "clientHeightReads": 0
+      },
+      "tracking10s": {
+        "clockN": 205,
+        "clockMeanMs": 48.71268292682926,
+        "clockP50Ms": 27.900000000001455,
+        "clockP95Ms": 180.59999999999854,
+        "clockMaxMs": 347.09999999999854,
+        "x": "86.9053 → 37.6492",
+        "paintAvatar": 197,
+        "paintNpc": 379,
+        "avatarLeftChanges": 207,
+        "avatarTopChanges": 0,
+        "cameraTransformChanges": 53,
+        "horizonTransformChanges": 52,
+        "horizonVarChanges": 0,
+        "clientWidthReads": 0,
+        "clientHeightReads": 0,
+        "note": "Cửa sổ này có khung dài tới 347,1 ms. Quãng đường ngắn hơn mẫu trước 86,256% → 21,227% vì dt bị kẹp khi khung quá dài. Không dùng để kết luận camera đã nhanh hơn."
+      }
+    },
+    "heavierWindowSameCode": {
+      "when": "18:21. hidden false, scene 51-plain-0, WebGL 0. Nặng hơn lượt 18:24. Cho thấy số sau sửa không ổn định.",
+      "standing10s": {"clockN": 544, "clockMeanMs": 18.344301470588235, "clockP50Ms": 7, "clockP95Ms": 62.599999999998545, "clockMaxMs": 243.20000000000073, "paintAvatar": 0, "clientWidthReads": 0},
+      "pingpong10s": {"clockN": 232, "clockMeanMs": 43.074137931034485, "clockP50Ms": 34.70000000000073, "clockP95Ms": 111.10000000000218, "clockMaxMs": 222.20000000000073, "x": "32.6463 → 28.9306", "paintAvatar": 230, "avatarLeftChanges": 245, "cameraTransformChanges": 0, "clientWidthReads": 0},
+      "tracking10s": {"clockN": 241, "clockMeanMs": 41.29294605809128, "clockP50Ms": 34.69999999999709, "clockP95Ms": 97.29999999999563, "clockMaxMs": 236, "x": "86.5505 → 25.5668", "paintAvatar": 226, "avatarLeftChanges": 243, "cameraTransformChanges": 76, "horizonTransformChanges": 76, "horizonVarChanges": 0, "clientWidthReads": 0}
+    }
+  },
+  "filesChanged": [
+    "web/movement.js",
+    "web/camera.js",
+    "web/sprite-view.js",
+    "web/app.js"
+  ],
+  "intentionallyNotDone": [
+    "Không đo RTX 3050 trong lượt này. Không đổi chế độ màn hình. Số RTX đã công bố nằm trong kiem-chung.json.",
+    "Không đổi graphics.js. Giữ present một lần, Phaser.AUTO, antialias true, preserveDrawingBuffer, không đặt powerPreference.",
+    "Không sửa walker-art.js. Không vẽ nhân vật. Không tạo nhan-vat.js.",
+    "Không xóa mưa, vũng, đèn, bóng. Không sửa weather.js hay lighting.js.",
+    "Không đổi va chạm, save, server/engine.js, server/worker.js, thước mét, camera sang oblique.",
+    "Không sửa docs/production/00-danh-muc-task.md, không đụng baselines/T04, không ghi đè kiem-chung.json.",
+    "Không Stop-Process mọi chrome.exe hay mọi node. Chỉ dừng node local.mjs đang nghe cổng 4173 trước khi npm run dev.",
+    "avatarLeftWrites trong probe luôn 0: Chrome này không có setter thường trên CSSStyleDeclaration.prototype. Số lần đổi left/top lấy từ MutationObserver, trường avatarLeftChanges."
+  ],
+  "checks": {
+    "nodeCheck": "node --check web/movement.js web/camera.js web/sprite-view.js web/app.js đều thoát 0.",
+    "saveMigration": "node --test ./test/save-migration.test.js: 13 pass, 0 fail. Server không đổi nên không chạy thêm test save.",
+    "npmTest": "npm test tức node --test test lỗi MODULE_NOT_FOUND với thư mục test trên Node v24.11.0 Windows. Lỗi này có trước các sửa. Không đổi package.json."
+  }
+}

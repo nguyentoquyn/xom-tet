@@ -1,0 +1,72 @@
+{
+  "fixture": "Synthetic single-plot layout derived from normalizeLocation; copy of isolated solo SQLite",
+  "before": {
+    "stage": 2,
+    "decor": {
+      "0": "lantern"
+    },
+    "open": false,
+    "buildUntil": 0,
+    "xongBy": null,
+    "coins": 31500
+  },
+  "woodBefore": 7,
+  "plotsPresentBefore": false,
+  "after": {
+    "players": 1,
+    "coins": 31500,
+    "inventory": {
+      "log": 0,
+      "wood": 7,
+      "stone": 0,
+      "mortar": 0,
+      "nails": 0,
+      "tiles": 0,
+      "lantern": 0,
+      "apricot": 0,
+      "table": 0
+    },
+    "house": {
+      "stage": 2,
+      "plan": "rural",
+      "roof": 0,
+      "decor": {
+        "0": "lantern"
+      },
+      "homeKey": "51:plain",
+      "open": false
+    },
+    "look": {
+      "body": "female",
+      "outfit": "ao-dai-red"
+    },
+    "location": {
+      "province": "51",
+      "area": "plain",
+      "landmark": null
+    },
+    "section": 0,
+    "zone": "home",
+    "xy": [
+      36,
+      72
+    ],
+    "inside": false,
+    "roomObjects": null,
+    "relations": {},
+    "delivery": false,
+    "memories": [],
+    "match": null
+  },
+  "savedPlot": {
+    "stage": 2,
+    "decor": {
+      "0": "lantern"
+    },
+    "buildUntil": 0,
+    "open": false,
+    "xongBy": null
+  },
+  "oldStagePresentOnDisk": false,
+  "revisionDelta": 1
+}

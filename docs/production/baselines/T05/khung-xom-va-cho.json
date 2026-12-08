@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Asia/Saigon",
+  "task": "Phần D. Đo cảnh xóm đang chơi và cảnh chợ đêm mưa đã có, trên cửa sổ thật. Không khóa ngân sách.",
+  "notClaimed": "Không đạt p95 ≤ 20 ms. Không khóa 60 Hz. Không chọn Canvas hay WebGL. Không thêm hạt. Không sửa web/graphics.js, web/weather.js, web/lighting.js.",
+  "p95Method": "Khoảng cách requestAnimationFrame, bỏ nhịp đầu. Sắp tăng dần, lấy phần tử ceil(0,95 × n) đánh số từ 1. Cửa sổ visibility visible trong suốt mẫu.",
+  "decision": "Lúc đi trên xóm, p95 vượt ngưỡng 20 ms mà T01 đã ghi. Không thêm phản chiếu.",
+  "machine": {
+    "mode": "windowed",
+    "headless": false,
+    "visibility": "visible",
+    "activeRenderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (Intel)",
+    "osAdapters": ["Intel(R) UHD Graphics", "NVIDIA GeForce RTX 3050 Laptop GPU"],
+    "inner": [1578, 810],
+    "devicePixelRatio": 1.25,
+    "database": "TET_DB = %TEMP%\\xom-b-slice.sqlite. Không ghi D:\\Game\\development\\Xom-Tet-Oi\\xom-tet.sqlite."
+  },
+  "bundle": {
+    "path": "dist/server/index.js",
+    "bytes": 9497864,
+    "sha256": "f1ba0e89db50545de833abdf2d5ffdea442985db0465557e5c1b54432153ad38"
+  },
+  "scenes": {
+    "hamlet": {
+      "scene": "51-plain-0",
+      "stand": {"n": 149, "meanMs": 19.155033557046995, "p95Ms": 69.29999999999927, "maxMs": 166.90000000000146},
+      "walk": {"n": 149, "meanMs": 25.72684563758389, "p95Ms": 83.19999999999709, "maxMs": 347.5, "minimapLeftEnd": 74.3373}
+    },
+    "marketNightRain": {
+      "scene": "place-ninh-kieu-0",
+      "weather": "Mưa rào21:18",
+      "stand": {"n": 149, "meanMs": 45.676510067114066, "p95Ms": 194.59999999999854, "maxMs": 534.9000000000015},
+      "walk": {"n": 149, "meanMs": 52.57315436241607, "p95Ms": 138.90000000000146, "maxMs": 493, "minimapLeftEnd": 73.3824}
+    }
+  }
+}

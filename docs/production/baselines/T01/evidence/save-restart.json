@@ -1,0 +1,126 @@
+{
+  "before": {
+    "players": 1,
+    "coins": 56000,
+    "inventory": {
+      "log": 0,
+      "wood": 0,
+      "stone": 0,
+      "mortar": 0,
+      "nails": 0,
+      "tiles": 0,
+      "lantern": 0,
+      "apricot": 0,
+      "table": 0
+    },
+    "house": {
+      "stage": 4,
+      "plan": "rural",
+      "roof": 7,
+      "decor": {
+        "0": "lantern"
+      },
+      "homeKey": "51:plain",
+      "open": true
+    },
+    "look": {
+      "body": "female",
+      "outfit": "ao-dai-jade"
+    },
+    "location": {
+      "province": "51",
+      "area": "plain",
+      "landmark": null
+    },
+    "section": 0,
+    "zone": "home",
+    "xy": [
+      31,
+      75
+    ],
+    "inside": true,
+    "roomObjects": {
+      "lamp": false,
+      "door": false,
+      "chest": false,
+      "chair": 0,
+      "tea": 0
+    },
+    "relations": {
+      "51:plain|me-hanh": 1
+    },
+    "delivery": false,
+    "memories": [
+      "Chúc Tết có từ khóa · Một mùa Tết",
+      "T01 - solo đã hoàn thành nhà gỗ mái thấp."
+    ],
+    "match": {
+      "game": "tray",
+      "status": "lobby",
+      "stake": 5000
+    }
+  },
+  "after": {
+    "players": 1,
+    "coins": 56000,
+    "inventory": {
+      "log": 0,
+      "wood": 0,
+      "stone": 0,
+      "mortar": 0,
+      "nails": 0,
+      "tiles": 0,
+      "lantern": 0,
+      "apricot": 0,
+      "table": 0
+    },
+    "house": {
+      "stage": 4,
+      "plan": "rural",
+      "roof": 7,
+      "decor": {
+        "0": "lantern"
+      },
+      "homeKey": "51:plain",
+      "open": true
+    },
+    "look": {
+      "body": "female",
+      "outfit": "ao-dai-jade"
+    },
+    "location": {
+      "province": "51",
+      "area": "plain",
+      "landmark": null
+    },
+    "section": 0,
+    "zone": "home",
+    "xy": [
+      31,
+      75
+    ],
+    "inside": true,
+    "roomObjects": {
+      "lamp": false,
+      "door": false,
+      "chest": false,
+      "chair": 0,
+      "tea": 0
+    },
+    "relations": {
+      "51:plain|me-hanh": 1
+    },
+    "delivery": false,
+    "memories": [
+      "Chúc Tết có từ khóa · Một mùa Tết",
+      "T01 - solo đã hoàn thành nhà gỗ mái thấp."
+    ],
+    "match": {
+      "game": "tray",
+      "status": "lobby",
+      "stake": 5000
+    }
+  },
+  "samePlayer": true,
+  "differentServerProcess": true
+}

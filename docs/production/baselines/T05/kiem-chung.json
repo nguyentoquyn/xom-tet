@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Asia/Saigon",
+  "hypothesis": "Lớp địa hình 1600×900 bị tải lại thành texture WebGL mỗi khung.",
+  "hypothesisResult": "rejected",
+  "hypothesisWhy": "Trên bundle cũ, sau khi cảnh đã hiện, 10 giây đứng và 10 giây đi trong cùng scene id đều có texImage2D = 0, texSubImage2D = 0 và addCanvas = 0. Lúc vào cảnh thì addCanvas = 1, đúng canvas #scene-details 1600×900, và một texImage2D nguồn CANVAS 1600×900. Việc trình bày lại thì có thật: renderer.render, gl.clear và draw call đi theo từng nhịp đồng hồ, không phải theo lần tải texture.",
+  "fix": "web/graphics.js. Copy #scene-details sang canvas riêng trước addCanvas. Phaser 3.90 Game.step chạy PRE_STEP, rồi scene update, rồi preRender, rồi renderer.render. synchronize đặt cờ một lần; renderer.render bọc ngoài tiêu thụ cờ trong cùng bước. Khung sau không gọi present và không clear. preserveDrawingBuffer bật để buffer còn sau khi composite. antialias vẫn true. Không đặt powerPreference. type vẫn Phaser.AUTO. contextlost trên game.events giữ nguyên; losewebgl/restorewebgl của renderer gọi cùng hàm.",
+  "notClaimed": "Không khóa được 60 Hz. Màn hình vẫn 143 Hz, bộ điều khiển desktop vẫn là Intel UHD. Không kết luận p95 ≤ 20 ms. Mẫu headless không dùng làm nghiệm thu.",
+  "machine": {
+    "os": "Windows 11 Home Single Language 10.0.26300",
+    "node": "v24.11.0",
+    "browser": "Chrome/158.0.8127.108",
+    "mode": "windowed",
+    "headless": false,
+    "desktop": {
+      "width": 2560,
+      "height": 1440,
+      "refresh_Hz": 143,
+      "adapter": "Intel(R) UHD Graphics",
+      "driver": "30.0.101.2079"
+    },
+    "gpus": [
+      {
+        "name": "Intel(R) UHD Graphics",
+        "driver": "30.0.101.2079",
+        "webgl": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "driver": "32.0.16.1047",
+        "webgl": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A5) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "how": "Chỉ tiến trình Chrome đo, với --force-high-performance-gpu, --use-angle=d3d11 và SHIM_MCCOMPAT=0x800000001. Không đổi chế độ màn hình."
+      }
+    ],
+    "viewportCSS": [1907, 987],
+    "screenCSS": [2048, 1152],
+    "devicePixelRatio": 1.25,
+    "terrainCanvas": [1600, 900],
+    "phaser": "3.90.0",
+    "scene": "51-plain-0",
+    "database": "SQLite tạm trong %TEMP%\\xom-tet-t05. Không ghi D:\\Game\\development\\Xom-Tet-Oi\\xom-tet.sqlite."
+  },
+  "bundlesSha256": {
+    "before": "b80c811cfa33f5e22da318ef0e999ffa36aa54ca2eba43b290368cd12d2fcf3a",
+    "after": "78a720f520817a6a8d1ba78581b0ae26350a6a9a0465534dce3b8dc340ddf9ae"
+  },
+  "p95Method": "Khoảng cách giữa các nhịp nextFrame, đồng hồ PRE_STEP. Sắp tăng dần, lấy phần tử ceil(0,95 × n) đánh số từ 1. rAF trong cùng cửa sổ cho cùng dãy. Không phải mẫu khóa 60 Hz.",
+  "before": {
+    "bundle": "before",
+    "gpu": "Intel UHD, cửa sổ, cờ GPU mặc định",
+    "boot": {
+      "addCanvas": 1,
+      "addCanvasLiveScene": 1,
+      "addCanvasSize": "1600x900",
+      "terrainCanvasUploads": 1,
+      "texImage2D": 51,
+      "texImage2DNote": "51 gồm texture mặc định của Phaser và render target lúc đổi kích thước 2×2 sang 1600×900 (13 lần 1600×900 dạng pixels). Chỉ 1 lần nguồn CANVAS 1600×900.",
+      "rendererRender": 74
+    },
+    "standing10s": [
+      {"texImage2D": 0, "texSubImage2D": 0, "addCanvas": 0, "terrainCanvasUploads": 0, "rendererRender": 336, "clears": 336, "drawCalls": 336, "clockN": 335, "clockMeanMs": 29.81, "clockP50Ms": 21, "clockP95Ms": 62.4},
+      {"texImage2D": 0, "texSubImage2D": 0, "addCanvas": 0, "terrainCanvasUploads": 0, "rendererRender": 242, "clears": 242, "drawCalls": 242, "clockN": 241, "clockMeanMs": 41.15, "clockP50Ms": 34.7, "clockP95Ms": 104.1, "note": "Lượt này chạy khi máy đang bận. Số tải vẫn là 0."}
+    ],
+    "walking10s": [
+      {"texImage2D": 0, "texSubImage2D": 0, "addCanvas": 0, "terrainCanvasUploads": 0, "rendererRender": 339, "clears": 339, "drawCalls": 339, "clockN": 338, "clockMeanMs": 29.63, "clockP50Ms": 27.7, "clockP95Ms": 62.7, "sceneId": "51-plain-0", "avatarLeft": "36% → 33.056%"},
+      {"texImage2D": 0, "texSubImage2D": 0, "addCanvas": 0, "terrainCanvasUploads": 0, "rendererRender": 229, "clears": 229, "drawCalls": 229, "clockN": 228, "clockMeanMs": 43.89, "clockP50Ms": 41.6, "clockP95Ms": 97.2, "sceneId": "51-plain-0", "avatarLeft": "36% → 36.133%", "note": "Lượt máy bận, người chơi gần như không đổi chỗ."}
+    ]
+  },
+  "after": {
+    "bundle": "after",
+    "boot": {
+      "addCanvas": 1,
+      "addCanvasLiveScene": 0,
+      "terrainCanvasUploads": 1,
+      "rendererRender": 1,
+      "clears": 2,
+      "drawCalls": 1,
+      "note": "Cùng số trên cả Intel và RTX. addCanvas không nhận #scene-details."
+    },
+    "intelUhd": {
+      "flag": "--force-low-power-gpu",
+      "standing10s": {"texImage2D": 0, "texSubImage2D": 0, "addCanvas": 0, "terrainCanvasUploads": 0, "rendererRender": 0, "clears": 0, "drawCalls": 0, "clockN": 1039, "clockMeanMs": 9.62, "clockP50Ms": 7, "clockP95Ms": 27.7, "pixelCenter": [152, 158, 78, 255]},
+      "walking10s": {"texImage2D": 0, "texSubImage2D": 0, "addCanvas": 0, "terrainCanvasUploads": 0, "rendererRender": 0, "clears": 0, "drawCalls": 0, "clockN": 325, "clockMeanMs": 30.77, "clockP50Ms": 27.7, "clockP95Ms": 69.4, "sceneId": "51-plain-0", "avatarLeft": "36% → 33.102%", "pixelCenter": [152, 158, 78, 255]},
+      "contextLoss": {"before": "phaser-webgl", "during": "canvas2d", "after": "phaser-webgl", "addCanvas": 1, "addCanvasLiveScene": 0, "terrainCanvasUploads": 2, "rendererRender": 1, "note": "Hai lần texImage2D CANVAS: Phaser dựng lại texture cũ, rồi synchronize thay bằng canvas sao. Present một lần."}
+    },
+    "rtx3050": {
+      "flag": "--force-high-performance-gpu --use-angle=d3d11",
+      "standing10s": {"texImage2D": 0, "texSubImage2D": 0, "addCanvas": 0, "terrainCanvasUploads": 0, "rendererRender": 0, "clears": 0, "drawCalls": 0, "clockN": 1290, "clockMeanMs": 7.75, "clockP50Ms": 7, "clockP95Ms": 13.9, "pixelCenter": [152, 158, 78, 255]},
+      "walking10s": {"texImage2D": 0, "texSubImage2D": 0, "addCanvas": 0, "terrainCanvasUploads": 0, "rendererRender": 0, "clears": 0, "drawCalls": 0, "clockN": 802, "clockMeanMs": 12.47, "clockP50Ms": 7.1, "clockP95Ms": 27.7, "sceneId": "51-plain-0", "avatarLeft": "36% → 33.45%", "pixelCenter": [152, 158, 78, 255]},
+      "contextLoss": {"before": "phaser-webgl", "during": "canvas2d", "after": "phaser-webgl", "addCanvas": 1, "addCanvasLiveScene": 0, "terrainCanvasUploads": 2, "rendererRender": 1}
+    }
+  },
+  "stillPresent": {
+    "weatherAir": true,
+    "weatherGround": true,
+    "shadows": true,
+    "ambient": true,
+    "filesUntouched": ["web/weather.js", "web/lighting.js", "web/walker-art.js", "server/engine.js"]
+  },
+  "gaps": [
+    "Không đổi tần số màn hình xuống 60 Hz. p50 đứng yên sau sửa bám khoảng 7 ms, tức nhịp 143 Hz, không phải 16,7 ms.",
+    "Đi chỉ lệch vài phần trăm trong cùng cảnh 51-plain-0. Không phải một tuyến sang khu khác. Đủ để thấy đi không tải lại texture khi scene id không đổi.",
+    "p95 đi trên Intel vẫn 69,4 ms. p95 đứng trên Intel là 27,7 ms. p95 đứng trên RTX là 13,9 ms nhưng không được tính là đạt ngưỡng vì đầu ra không khóa 60 Hz."
+  ]
+}

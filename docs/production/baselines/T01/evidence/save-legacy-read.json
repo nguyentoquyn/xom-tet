@@ -1,0 +1,17 @@
+{
+  "method": "Two ordinary GET /api/state calls on an isolated synthetic legacy row. Server stayed running. No player actions.",
+  "firstRead": {
+    "ageSinceLastSeen_ms": 525,
+    "stageInView": 2,
+    "homeKeyInView": "51:plain",
+    "plotsOnDisk": false,
+    "revisionDelta": 0
+  },
+  "secondRead": {
+    "ageSinceLastSeen_ms": 8226,
+    "plotsOnDisk": true,
+    "stageOnDisk": 2,
+    "oldStageOnDisk": false,
+    "revisionDelta": 1
+  }
+}

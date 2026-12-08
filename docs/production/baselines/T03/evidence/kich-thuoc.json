@@ -1,0 +1,132 @@
+{
+  "spec": {
+    "door": {
+      "x": -8.6,
+      "d": -2.7,
+      "w": 0.96,
+      "h": 2.12,
+      "z": 0.15
+    },
+    "stall": {
+      "x": 2.2,
+      "d": -2.7,
+      "w": 3.55,
+      "h": 2.2,
+      "counter": 0.88
+    },
+    "stool": {
+      "x": 4.65,
+      "d": -2.48,
+      "h": 0.43
+    },
+    "adult": {
+      "x": -4.58,
+      "d": -2.7,
+      "z": 0.15,
+      "h": 1.7
+    },
+    "child": {
+      "x": -2.71,
+      "d": -2.7,
+      "z": 0.15,
+      "h": 1.22
+    },
+    "bicycle": {
+      "x": 7,
+      "d": -2.7,
+      "length": 1.76,
+      "diameter": 0.68,
+      "seat": 0.91,
+      "grip": 1.03
+    },
+    "scooter": {
+      "x": 10.05,
+      "d": -2.7,
+      "length": 1.92,
+      "diameter": 0.53,
+      "seat": 0.76,
+      "grip": 0.99
+    }
+  },
+  "scale": 54,
+  "depthScale": 36.703125,
+  "origin": [
+    960,
+    690
+  ],
+  "canvas": [
+    1920,
+    1080
+  ],
+  "chrome": "158.0.8127.108",
+  "walkXmeters": [
+    -10.6,
+    -5.734599999999993,
+    -5.734599999999993,
+    -10.562469999999996
+  ],
+  "framesCaptured": 104,
+  "seconds": 5.688,
+  "devicePixelRatio": 1,
+  "offline": true,
+  "pageErrors": [],
+  "measuredGuides": {
+    "door": {
+      "projected_px": 114.48,
+      "gauge_px": 115,
+      "maxEndpointError_px": 0.32
+    },
+    "stall": {
+      "projected_px": 47.52,
+      "gauge_px": 49,
+      "maxEndpointError_px": 1.38
+    },
+    "stool": {
+      "projected_px": 23.22,
+      "gauge_px": 24,
+      "maxEndpointError_px": 0.76
+    },
+    "adult": {
+      "projected_px": 91.8,
+      "gauge_px": 93,
+      "maxEndpointError_px": 1.0
+    },
+    "child": {
+      "projected_px": 65.88,
+      "gauge_px": 67,
+      "maxEndpointError_px": 0.92
+    },
+    "bicycle": {
+      "projected_px": 49.14,
+      "gauge_px": 50,
+      "maxEndpointError_px": 0.76
+    },
+    "scooter": {
+      "projected_px": 41.04,
+      "gauge_px": 42,
+      "maxEndpointError_px": 0.86
+    }
+  },
+  "geometryCheck": {
+    "status": "VALID",
+    "scope": "declared_2d_contract",
+    "errors": [],
+    "counts": {
+      "actors": 2,
+      "rooms": 1,
+      "portals": 0,
+      "actions": 0
+    },
+    "limitations": [
+      "Does not measure pixels or inspect rendering",
+      "Does not prove narrative, animation, device or player acceptance"
+    ]
+  },
+  "sceneSha256": "1b17e30594220fe08b0a6d9c3044e9d4e05aeb6965594618792b124bd56b0f9e",
+  "evidenceSha256": {
+    "di-hai-chieu.mp4": "f5a1b8598595b04b05d7bdcb05efd7119305d8d2940409f1a163388b7a9f375f",
+    "huong-my-thuat.png": "319f9026169b5894ea6c3e3d1b50c90dfed8a5dc686fd9d305fa1ad6b5105964",
+    "len-den.png": "92df5ef9ec9af43a63c354b824f028e4cf72975e570534c7408d4e76a8834513",
+    "ty-le.png": "b64bcb0831738afb66186adba8b364724e94b39d869f2b90c48d7f20ae6197dd"
+  }
+}

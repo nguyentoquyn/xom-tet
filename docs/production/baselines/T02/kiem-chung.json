@@ -1,0 +1,495 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Saigon",
+  "scope": "Kiểm chứng trên dữ liệu thử riêng ở localhost. Bản đối chứng chỉ thay dấu đã chuyển đổi lô đất trong engine. Các phép cạnh tranh gửi yêu cầu đồng thời qua HTTP.",
+  "build": "node build.mjs",
+  "bundlesSha256": {
+    "baseline": "e3638241c34cb184c955b73f2b5ef624462cb8a09daa4a8128c587a8b7bc16a1",
+    "candidate": "03a0e85302768e1684f91aa0d6b6cf6f4cce958514ae6ae06f6ae316958d8def"
+  },
+  "inputsSha256": {
+    "local.mjs": "2630ff18dc6ac752764a1081c81794a43abf394f4931659944ea8f61382b5933",
+    "build.mjs": "bc03b98ec382e8da157017749975eb0b50e4ae7be323f73cb52967460e0f36b5",
+    "drizzle/0000_neighborhoods.sql": "04ea3f44d3497a59aa7696c180f87c4bc92050a6a842e0e3a91662b1a251738a",
+    "server/worker.js": "4b0ec9fd6fc6a07f8b94e65f81d0e1e51056cf0db36cb8bfc427d5db2e5e4d28",
+    "web/app.js": "107928269f7228e986ed4e607f5a1920aa074bbd741198c99b872ba4a75211fb",
+    "docs/production/baselines/T01/evidence/save-restart.json": "71b28039913b52c0b5cc28b87d88eab74218e74bff411e1e7e47ee5e7d986faa"
+  },
+  "enginesSha256": {
+    "baseline": "517534dd618dd500fbc5060e7a5b9b58c0a1a27ea5941846db93cfc9ccb1de0f",
+    "candidate": "5f77bb9994dbc4f5d418f7ca066aff598417b7f9edb054efa4cbe45544d403f3"
+  },
+  "wrangler": "4.106.0",
+  "methods": {
+    "singleLegacy": "T01 one-plot fixture, lastSeen refreshed immediately before two GETs; read stored JSON after both responses and again after a third GET.",
+    "mixedLegacy": "Two old shapes and one current multi-plot player. Compared complete current player JSON before/after.",
+    "resumeAndWallet": "Seed T01 progress before the stake. Open lobby via API, restart Node or Miniflare/workerd with persisted store, read with same player key, compare 15 groups, cancel. For the timeout branch only the deadline was set in the past.",
+    "browser": "Chrome headless with real controls, one account per isolated room, reload in same browser tab, one run per adapter on the candidate."
+  },
+  "runs": [
+    {
+      "version": "baseline",
+      "adapter": "sqlite",
+      "bundleSha256": "e3638241c34cb184c955b73f2b5ef624462cb8a09daa4a8128c587a8b7bc16a1",
+      "node": "v24.11.0",
+      "sqliteVersion": "3.50.4",
+      "singleLegacy": {
+        "oldPlayers": 1,
+        "currentPlayers": 0,
+        "parallelReads": 2,
+        "ageAtReadMs": 7,
+        "stageInView": 2,
+        "plotsOnDisk": [
+          false
+        ],
+        "firstReadRevisionDelta": 0,
+        "nextReadRevisionDelta": 0
+      },
+      "mixedLegacy": {
+        "oldPlayers": 2,
+        "currentPlayers": 1,
+        "parallelReads": 2,
+        "ageAtReadMs": 6,
+        "stageInView": 2,
+        "plotsOnDisk": [
+          false,
+          false
+        ],
+        "firstReadRevisionDelta": 0,
+        "nextReadRevisionDelta": 0,
+        "modernPlayerUnchanged": true
+      },
+      "solo": {
+        "actors": 1,
+        "parallelActions": [
+          "build",
+          "wardrobe"
+        ],
+        "parallelRevisionDelta": 2,
+        "stage": 1,
+        "outfit": "ao-dai-jade",
+        "rejectedBuild": {
+          "status": 400,
+          "savedRowIdentical": true
+        },
+        "friendlyGames": {
+          "tray": "result",
+          "market": "result",
+          "wishes": "result"
+        },
+        "coins": 100000
+      },
+      "resumeAndWallet": {
+        "input": "15 groups from T01 save-restart.json; public progress seeded in an isolated room before opening lobby via API",
+        "beforeAndAfterEqualToT01": true,
+        "matched": [
+          "players",
+          "coins",
+          "inventory",
+          "house",
+          "look",
+          "location",
+          "section",
+          "zone",
+          "xy",
+          "inside",
+          "roomObjects",
+          "relations",
+          "delivery",
+          "memories",
+          "match"
+        ],
+        "sameActorAndMatch": true,
+        "runtimeRestarted": true,
+        "parallelOpen": {
+          "requests": 2,
+          "revisionDelta": 1,
+          "coins": 56000
+        },
+        "soloStart": {
+          "status": 400,
+          "message": "Ván góp xu cần ít nhất hai người."
+        },
+        "parallelCancel": {
+          "requests": 2,
+          "revisionDelta": 1,
+          "coins": 61000
+        },
+        "expiredLobby": {
+          "fixture": "deadline in the past",
+          "reservedBalance": 56000,
+          "requests": 2,
+          "revisionDelta": 1,
+          "coins": 61000
+        }
+      },
+      "joinedGame": {
+        "humanMembers": 2,
+        "seats": 2,
+        "status": "play",
+        "stake": 5000,
+        "hostBalance": 95000,
+        "guestBalance": 95000,
+        "rejoinSameMember": true
+      }
+    },
+    {
+      "version": "baseline",
+      "adapter": "d1",
+      "bundleSha256": "e3638241c34cb184c955b73f2b5ef624462cb8a09daa4a8128c587a8b7bc16a1",
+      "node": "v24.11.0",
+      "miniflare": "4.20260630.0",
+      "workerd": "1.20260630.1",
+      "compatibilityDate": "2026-06-01",
+      "sqliteVersion": null,
+      "singleLegacy": {
+        "oldPlayers": 1,
+        "currentPlayers": 0,
+        "parallelReads": 2,
+        "ageAtReadMs": 57,
+        "stageInView": 2,
+        "plotsOnDisk": [
+          false
+        ],
+        "firstReadRevisionDelta": 0,
+        "nextReadRevisionDelta": 0
+      },
+      "mixedLegacy": {
+        "oldPlayers": 2,
+        "currentPlayers": 1,
+        "parallelReads": 2,
+        "ageAtReadMs": 45,
+        "stageInView": 2,
+        "plotsOnDisk": [
+          false,
+          false
+        ],
+        "firstReadRevisionDelta": 0,
+        "nextReadRevisionDelta": 0,
+        "modernPlayerUnchanged": true
+      },
+      "solo": {
+        "actors": 1,
+        "parallelActions": [
+          "build",
+          "wardrobe"
+        ],
+        "parallelRevisionDelta": 2,
+        "stage": 1,
+        "outfit": "ao-dai-jade",
+        "rejectedBuild": {
+          "status": 400,
+          "savedRowIdentical": true
+        },
+        "friendlyGames": {
+          "tray": "result",
+          "market": "result",
+          "wishes": "result"
+        },
+        "coins": 100000
+      },
+      "resumeAndWallet": {
+        "input": "15 groups from T01 save-restart.json; public progress seeded in an isolated room before opening lobby via API",
+        "beforeAndAfterEqualToT01": true,
+        "matched": [
+          "players",
+          "coins",
+          "inventory",
+          "house",
+          "look",
+          "location",
+          "section",
+          "zone",
+          "xy",
+          "inside",
+          "roomObjects",
+          "relations",
+          "delivery",
+          "memories",
+          "match"
+        ],
+        "sameActorAndMatch": true,
+        "runtimeRestarted": true,
+        "parallelOpen": {
+          "requests": 2,
+          "revisionDelta": 1,
+          "coins": 56000
+        },
+        "soloStart": {
+          "status": 400,
+          "message": "Ván góp xu cần ít nhất hai người."
+        },
+        "parallelCancel": {
+          "requests": 2,
+          "revisionDelta": 1,
+          "coins": 61000
+        },
+        "expiredLobby": {
+          "fixture": "deadline in the past",
+          "reservedBalance": 56000,
+          "requests": 2,
+          "revisionDelta": 1,
+          "coins": 61000
+        }
+      },
+      "joinedGame": {
+        "humanMembers": 2,
+        "seats": 2,
+        "status": "play",
+        "stake": 5000,
+        "hostBalance": 95000,
+        "guestBalance": 95000,
+        "rejoinSameMember": true
+      }
+    },
+    {
+      "version": "candidate",
+      "adapter": "sqlite",
+      "bundleSha256": "03a0e85302768e1684f91aa0d6b6cf6f4cce958514ae6ae06f6ae316958d8def",
+      "node": "v24.11.0",
+      "sqliteVersion": "3.50.4",
+      "singleLegacy": {
+        "oldPlayers": 1,
+        "currentPlayers": 0,
+        "parallelReads": 2,
+        "ageAtReadMs": 10,
+        "stageInView": 2,
+        "plotsOnDisk": [
+          true
+        ],
+        "firstReadRevisionDelta": 1,
+        "nextReadRevisionDelta": 0
+      },
+      "mixedLegacy": {
+        "oldPlayers": 2,
+        "currentPlayers": 1,
+        "parallelReads": 2,
+        "ageAtReadMs": 6,
+        "stageInView": 2,
+        "plotsOnDisk": [
+          true,
+          true
+        ],
+        "firstReadRevisionDelta": 1,
+        "nextReadRevisionDelta": 0,
+        "modernPlayerUnchanged": true
+      },
+      "solo": {
+        "actors": 1,
+        "parallelActions": [
+          "build",
+          "wardrobe"
+        ],
+        "parallelRevisionDelta": 2,
+        "stage": 1,
+        "outfit": "ao-dai-jade",
+        "rejectedBuild": {
+          "status": 400,
+          "savedRowIdentical": true
+        },
+        "friendlyGames": {
+          "tray": "result",
+          "market": "result",
+          "wishes": "result"
+        },
+        "coins": 100000
+      },
+      "resumeAndWallet": {
+        "input": "15 groups from T01 save-restart.json; public progress seeded in an isolated room before opening lobby via API",
+        "beforeAndAfterEqualToT01": true,
+        "matched": [
+          "players",
+          "coins",
+          "inventory",
+          "house",
+          "look",
+          "location",
+          "section",
+          "zone",
+          "xy",
+          "inside",
+          "roomObjects",
+          "relations",
+          "delivery",
+          "memories",
+          "match"
+        ],
+        "sameActorAndMatch": true,
+        "runtimeRestarted": true,
+        "parallelOpen": {
+          "requests": 2,
+          "revisionDelta": 1,
+          "coins": 56000
+        },
+        "soloStart": {
+          "status": 400,
+          "message": "Ván góp xu cần ít nhất hai người."
+        },
+        "parallelCancel": {
+          "requests": 2,
+          "revisionDelta": 1,
+          "coins": 61000
+        },
+        "expiredLobby": {
+          "fixture": "deadline in the past",
+          "reservedBalance": 56000,
+          "requests": 2,
+          "revisionDelta": 1,
+          "coins": 61000
+        }
+      },
+      "joinedGame": {
+        "humanMembers": 2,
+        "seats": 2,
+        "status": "play",
+        "stake": 5000,
+        "hostBalance": 95000,
+        "guestBalance": 95000,
+        "rejoinSameMember": true
+      }
+    },
+    {
+      "version": "candidate",
+      "adapter": "d1",
+      "bundleSha256": "03a0e85302768e1684f91aa0d6b6cf6f4cce958514ae6ae06f6ae316958d8def",
+      "node": "v24.11.0",
+      "miniflare": "4.20260630.0",
+      "workerd": "1.20260630.1",
+      "compatibilityDate": "2026-06-01",
+      "sqliteVersion": null,
+      "singleLegacy": {
+        "oldPlayers": 1,
+        "currentPlayers": 0,
+        "parallelReads": 2,
+        "ageAtReadMs": 57,
+        "stageInView": 2,
+        "plotsOnDisk": [
+          true
+        ],
+        "firstReadRevisionDelta": 1,
+        "nextReadRevisionDelta": 0
+      },
+      "mixedLegacy": {
+        "oldPlayers": 2,
+        "currentPlayers": 1,
+        "parallelReads": 2,
+        "ageAtReadMs": 55,
+        "stageInView": 2,
+        "plotsOnDisk": [
+          true,
+          true
+        ],
+        "firstReadRevisionDelta": 1,
+        "nextReadRevisionDelta": 0,
+        "modernPlayerUnchanged": true
+      },
+      "solo": {
+        "actors": 1,
+        "parallelActions": [
+          "build",
+          "wardrobe"
+        ],
+        "parallelRevisionDelta": 2,
+        "stage": 1,
+        "outfit": "ao-dai-jade",
+        "rejectedBuild": {
+          "status": 400,
+          "savedRowIdentical": true
+        },
+        "friendlyGames": {
+          "tray": "result",
+          "market": "result",
+          "wishes": "result"
+        },
+        "coins": 100000
+      },
+      "resumeAndWallet": {
+        "input": "15 groups from T01 save-restart.json; public progress seeded in an isolated room before opening lobby via API",
+        "beforeAndAfterEqualToT01": true,
+        "matched": [
+          "players",
+          "coins",
+          "inventory",
+          "house",
+          "look",
+          "location",
+          "section",
+          "zone",
+          "xy",
+          "inside",
+          "roomObjects",
+          "relations",
+          "delivery",
+          "memories",
+          "match"
+        ],
+        "sameActorAndMatch": true,
+        "runtimeRestarted": true,
+        "parallelOpen": {
+          "requests": 2,
+          "revisionDelta": 1,
+          "coins": 56000
+        },
+        "soloStart": {
+          "status": 400,
+          "message": "Ván góp xu cần ít nhất hai người."
+        },
+        "parallelCancel": {
+          "requests": 2,
+          "revisionDelta": 1,
+          "coins": 61000
+        },
+        "expiredLobby": {
+          "fixture": "deadline in the past",
+          "reservedBalance": 56000,
+          "requests": 2,
+          "revisionDelta": 1,
+          "coins": 61000
+        }
+      },
+      "joinedGame": {
+        "humanMembers": 2,
+        "seats": 2,
+        "status": "play",
+        "stake": 5000,
+        "hostBalance": 95000,
+        "guestBalance": 95000,
+        "rejoinSameMember": true
+      }
+    }
+  ],
+  "browser": [
+    {
+      "adapter": "sqlite",
+      "chrome": "158.0.8127.108",
+      "createdFromIntro": true,
+      "humanAccounts": 1,
+      "houseAfterReload": "1/4",
+      "lobbyStake": 5000,
+      "soloStartBlocked": true,
+      "balanceSequence": [
+        100000,
+        95000,
+        95000,
+        100000
+      ],
+      "unexpectedPageErrors": []
+    },
+    {
+      "adapter": "d1",
+      "chrome": "158.0.8127.108",
+      "createdFromIntro": true,
+      "humanAccounts": 1,
+      "houseAfterReload": "1/4",
+      "lobbyStake": 5000,
+      "soloStartBlocked": true,
+      "balanceSequence": [
+        100000,
+        95000,
+        95000,
+        100000
+      ],
+      "unexpectedPageErrors": []
+    }
+  ]
+}

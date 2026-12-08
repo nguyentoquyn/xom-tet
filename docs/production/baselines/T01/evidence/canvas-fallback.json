@@ -1,0 +1,27 @@
+{
+  "scene": "51-plain-3",
+  "renderer": "canvas2d",
+  "weather": "clear",
+  "title": "Chợ hoa ngày Tết",
+  "hud": "☀\nTrời quang\n09:24",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "dpr": 1,
+  "npc": 4,
+  "terrain": [
+    1600,
+    900
+  ],
+  "phaserLoaded": false,
+  "scenario": "Only the pinned Phaser CDN request was blocked; other network routes available",
+  "initial": [
+    39,
+    72
+  ],
+  "afterKeyD": [
+    45.516,
+    72
+  ]
+}

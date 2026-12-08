@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Saigon",
+  "buildCommand": "npm.cmd run build",
+  "server": "local.mjs on 127.0.0.1 with a temporary TET_DB",
+  "os": "Windows 11 Home Single Language 10.0.26300",
+  "cpu": "Intel Core i7-11800H (8 physical / 16 logical)",
+  "visibleMemory_KiB": 16471576,
+  "gpus": [
+    {
+      "name": "Intel UHD Graphics",
+      "driver": "30.0.101.2079",
+      "usedForWebGL": true
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "driver": "32.0.16.1047",
+      "usedForWebGL": false
+    }
+  ],
+  "desktopReported": {
+    "width": 2560,
+    "height": 1440,
+    "refresh_Hz": 143
+  },
+  "browser": "Google Chrome 158.0.8127.108, headless",
+  "playwright": "Python Playwright 1.58.0",
+  "node": "v24.11.0",
+  "phaser": "3.90.0",
+  "viewportCSS": [
+    1920,
+    1080
+  ],
+  "devicePixelRatio": 1,
+  "terrainCanvas": [
+    1600,
+    900
+  ],
+  "resultsMethod": "Local agent play via rendered controls, one account per room. No third-party human playtest. Frame measurements exclude screencast. Source tree supplied without .git.",
+  "runtimeInputs": {
+    "dist/server/index.js": {
+      "bytes": 4673352,
+      "sha256": "e3638241c34cb184c955b73f2b5ef624462cb8a09daa4a8128c587a8b7bc16a1"
+    },
+    "local.mjs": {
+      "bytes": 1391,
+      "sha256": "2630ff18dc6ac752764a1081c81794a43abf394f4931659944ea8f61382b5933"
+    },
+    "drizzle/0000_neighborhoods.sql": {
+      "bytes": 127,
+      "sha256": "04ea3f44d3497a59aa7696c180f87c4bc92050a6a842e0e3a91662b1a251738a"
+    },
+    "build.mjs": {
+      "bytes": 2769,
+      "sha256": "bc03b98ec382e8da157017749975eb0b50e4ae7be323f73cb52967460e0f36b5"
+    }
+  },
+  "evidenceFiles": {
+    "can-tho.jpg": {
+      "bytes": 346054,
+      "sha256": "3eebc4abbfb2447b19730ed8daac772d357df4ba415259c1341701e7f2b1f19e"
+    },
+    "canvas-fallback.json": {
+      "bytes": 475,
+      "sha256": "5db1a560e95ce2c6a27a56857a7e0339139a76d136d57e274292f57b809e5010"
+    },
+    "cho-mua-canvas.jpg": {
+      "bytes": 275776,
+      "sha256": "16b3c728d0ec95537156e7cdbbadd1ed0e9732b8afd52f21eb096736d47397bc"
+    },
+    "cho-mua-webgl.jpg": {
+      "bytes": 274935,
+      "sha256": "a3972164680eef10643a7e230a2a27983aca74378e422f8dfe45756fa9a033ba"
+    },
+    "frame-canvas.json": {
+      "bytes": 69834,
+      "sha256": "c2e6c18824a13e1bb6288ba9422126ab80f87085bf4cac3dc3fd69332439e8b2"
+    },
+    "frame-webgl.json": {
+      "bytes": 47922,
+      "sha256": "98ff8459b2fc8bc9db8211393b42c8c263c68e226655c859db9390926cd4c7b4"
+    },
+    "npc.jpg": {
+      "bytes": 270252,
+      "sha256": "316911d774f8c282a94fb0ffb518cf356e54f45dc73830dd5c779e45760566fb"
+    },
+    "raf-initial.json": {
+      "bytes": 51691,
+      "sha256": "a8987266844f736975b9aff874e55af3798e4748b1a76634f5b6704e4083fa6b"
+    },
+    "save-legacy-read.json": {
+      "bytes": 461,
+      "sha256": "f291245b7bf03e5dc7cebde653cf8440ee915a0d36c77ca2a72be71c7e010abc"
+    },
+    "save-legacy.json": {
+      "bytes": 1380,
+      "sha256": "c9927aed13f0bcb5f0efb855916af9d07b2c36272545774f4c5cefc695dece47"
+    },
+    "save-restart.json": {
+      "bytes": 2424,
+      "sha256": "71b28039913b52c0b5cc28b87d88eab74218e74bff411e1e7e47ee5e7d986faa"
+    },
+    "save-restored.jpg": {
+      "bytes": 181738,
+      "sha256": "b4c41987ab160020b1a2d8a1d0d99a1f555524e93d82399908e052de97cacbb6"
+    },
+    "solo.json": {
+      "bytes": 3565,
+      "sha256": "2252e092e42a9e7a88592baf5bf19f8982d721be367d71a184c877ef1ea26f48"
+    },
+    "tuyen-canvas.mp4": {
+      "bytes": 2283412,
+      "sha256": "d83ba57a0b05c3815fa9fa4e42196a195c5ee09919857f79078af6be94adbd82"
+    },
+    "tuyen-webgl.mp4": {
+      "bytes": 2353664,
+      "sha256": "9d38ab067481f83dbe8eaab189cf94b02baf673d4fdd310e8726c047f0139448"
+    },
+    "xom-canvas.jpg": {
+      "bytes": 389534,
+      "sha256": "96530d4e3805cbe9ca756f0662ce52cc87aa6f6471d66912b7bac0a814e2cac0"
+    },
+    "xom-webgl.jpg": {
+      "bytes": 389983,
+      "sha256": "14f3a76686b2ff33051550a66b2d3a82b9a86718b782239d2c04b0cc1b5b5078"
+    }
+  }
+}

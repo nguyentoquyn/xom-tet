@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chiều giáp Tết ở Ninh Kiều · Xóm Tết Ơi!</title>
+<style>
+  :root { color-scheme: dark; --ivory:#f6ead2; --gold:#e3b449; --ink:#2a2118; --wood:#6b4834; --paper:#f6edd6; --son:#a24333 }
+  * { box-sizing:border-box }
+  body {
+    margin:0; min-height:100vh; display:grid; place-items:center;
+    color:var(--ivory); font:16px/1.35 Georgia, "Times New Roman", serif;
+    background-color:var(--wood);
+    background-image:repeating-linear-gradient(#74503a 0 2px,#62422f 3px 6px);
+    padding:62px 16px 68px;
+  }
+  main {
+    position:relative;
+    width:min(100%, calc((100svh - 130px) * 16 / 9));
+    aspect-ratio:16 / 9;
+    overflow:visible;
+    background:#74968c;
+    box-shadow:0 0 0 4px #e4c98e, 0 0 0 5px var(--ink);
+  }
+  #scene { width:100%; height:100%; display:block }
+  .interface { position:absolute; inset:-62px -16px -68px; pointer-events:none }
+  .top, .bottom { position:absolute; left:0; right:0; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:0 18px; box-sizing:border-box }
+  .top { top:0; height:62px }
+  .bottom { bottom:0; height:68px }
+  .panel { background:none; border:0; box-shadow:none; border-radius:0 }
+  .address, .task { max-width:min(420px,48%) }
+  .address small, .task small { display:block; color:var(--gold); font:700 .68rem/1.2 Georgia, serif; letter-spacing:.16em; text-transform:uppercase }
+  h1 { color:#fff6e4; font:700 clamp(20px,2.1vw,32px)/1.05 Georgia, serif; margin:1px 0 0 }
+  .tools { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:0; pointer-events:auto; border:1px solid #e4c98e77 }
+  button { border:0; border-right:1px solid #e4c98e44; color:var(--ivory); border-radius:0; font:650 .92rem/1.2 Georgia, serif; padding:.45rem .8rem; background:transparent; cursor:pointer }
+  .tools button:last-child { border-right:0 }
+  button:hover, button[aria-pressed=true] { background:var(--son); color:#fff6e8 }
+  button:focus-visible, #scene:focus-visible { outline:2px solid var(--gold); outline-offset:-2px }
+  .task p { margin:2px 0 0; font-weight:700; font-size:1.02rem }
+  .keys { color:#f3e2c4; text-align:right; font-family:"Segoe UI", sans-serif; font-size:.86rem }
+  kbd { display:inline-block; background:var(--paper); color:var(--ink); border:1px solid var(--ink); border-radius:0; padding:0 .28rem; font:700 .78em/1.5 "Segoe UI", sans-serif }
+  #action { position:absolute; z-index:2; left:50%; bottom:8px; transform:translateX(-50%); pointer-events:auto; padding:.45rem .8rem; color:var(--ink); background:var(--paper); border:1px solid var(--ink); box-shadow:3px 3px 0 #2a211888 }
+  #action kbd { margin-left:.5rem; background:var(--son); color:#fff6e8; border-color:var(--ink) }
+  [hidden] { display:none!important }
+  dialog { width:min(850px,calc(100vw - 24px)); padding:1.1rem 1.3rem; color:var(--ink); background:var(--paper); border:12px solid var(--wood); border-radius:0; box-shadow:0 0 0 1px var(--ink), 8px 10px 0 #1a120c44 }
+  dialog::backdrop { background:#1a120ccc }
+  dialog button { background:#f3e6c8; color:var(--ink); border:1px solid var(--ink) }
+  dialog button:hover { background:#e7d3aa }
+  .map-title { display:flex; justify-content:space-between; align-items:center; margin-bottom:.65rem }
+  h2 { font:700 1.45rem/1.2 Georgia, serif; margin:0; color:#6b2a24 }
+  #map { display:block; width:100%; height:auto; background:#3a5951; border:1px solid var(--ink); border-radius:0 }
+  .legend { display:flex; gap:.9rem; flex-wrap:wrap; margin:.65rem 0 .1rem; font-size:.88rem; font-family:"Segoe UI", sans-serif }
+  .legend span::before { content:""; display:inline-block; width:10px; height:10px; margin-right:.35rem; background:var(--swatch) }
+  @media (max-width:740px) {
+    body { padding:48px 8px 54px }
+    main { width:min(100%, calc((100svh - 102px) * 16 / 9)) }
+    .interface { inset:-48px -8px -54px }
+    .top { height:48px; padding:0 8px }
+    .bottom { height:54px; padding:0 8px }
+    .address, .task { font-size:.75rem }
+    h1 { font-size:18px }
+    .tools button, #action { padding:4px 6px; font-size:.72rem }
+    .keys { display:none }
+  }
+</style>
+<script src="bo-cuc.js" defer></script>
+<script src="ve-canh.js" defer></script>
+<script src="di-tuyen.js" defer></script>
+</head>
+<body>
+<main aria-label="Cảnh thử tuyến Cần Thơ">
+  <canvas id="scene" width="1920" height="1080" tabindex="0" aria-label="Dùng WASD hoặc phím mũi tên để đi từ hiên nhà tới bến. Dùng F để tương tác."></canvas>
+  <div class="interface">
+    <div class="top">
+      <div class="address panel"><small>Cần Thơ · Ninh Kiều</small><h1 id="location">Hiên nhà</h1></div>
+      <nav class="tools" aria-label="Xem cảnh">
+        <button id="night" aria-pressed="false">Lên đèn</button>
+        <button id="wide" aria-pressed="false">Nhìn rộng</button>
+        <button id="show-map" aria-haspopup="dialog">Sơ đồ</button>
+        <button id="reset">Về đầu tuyến</button>
+      </nav>
+    </div>
+    <button id="action" hidden><span></span><kbd>F</kbd></button>
+    <div class="bottom">
+      <div class="task panel" role="status"><small>Việc chiều nay</small><p id="objective">Ghé chợ hoa bên bến</p></div>
+      <div class="keys panel"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> Đi lại &nbsp; <kbd>F</kbd> Tương tác</div>
+    </div>
+  </div>
+</main>
+<dialog id="route-map" aria-labelledby="map-title">
+  <div class="map-title"><h2 id="map-title">Từ hiên nhà ra bến</h2><form method="dialog"><button>Đóng</button></form></div>
+  <canvas id="map" width="780" height="280" role="img" aria-label="Từ trái sang phải là hiên nhà, bãi gửi xe, vạch sang phố đi bộ, chợ hoa, bến sông. Sông ở phía trên sơ đồ."></canvas>
+  <div class="legend">
+    <span style="--swatch:#b0a083">Phố có xe</span>
+    <span style="--swatch:#efc895">Lối đi bộ</span>
+    <span style="--swatch:#f6e6ab">Bạn đang ở đây</span>
+  </div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,970 @@
+{
+  "date": "2026-12-07",
+  "sceneFilesAsOf": "2026-12-08",
+  "method": "Chrome headless, machine keyboard inputs on the isolated preview. Real-time seconds include pausing to read/capture and deliberate checks at boundaries. Two sessions, no first-time human playtesting.",
+  "bundleSha256": "e3638241c34cb184c955b73f2b5ef624462cb8a09daa4a8128c587a8b7bc16a1",
+  "bundleSha256Note": "Hash stored with the 2026-12-07 acceptance snapshot. It is not a hash of sceneFiles as of 2026-12-08.",
+  "sceneFilesNote": "sceneFiles are the bytes on disk on 2026-12-08. The 07/12 review snapshot (html 49f8e1ca, 6175 bytes; ve-canh.js 83b3219d, 29793 bytes; 11 review images) is stale. runs, verifiedVideo, and evidenceFiles 01-08 plus tuyen-di-va-ve.mp4 belong to acceptanceSceneFiles, not to the current sceneFiles.",
+  "sceneFiles": {
+    "tuyen-can-tho.html": {
+      "sha256": "dc421ba1fe815b6ed7d287a9599572501b80772f5271f8b6a54217ab54257e34",
+      "bytes": 6133
+    },
+    "bo-cuc.js": {
+      "sha256": "add8ceecdbde7571c9a2f2640983ff0f9d31236e40735f59d6e752dcb4eec996",
+      "bytes": 4648
+    },
+    "ve-canh.js": {
+      "sha256": "82edd84d0254da489c12a0279d067444784eb8a59a0df94c0e48c982e53d0aab",
+      "bytes": 31524
+    },
+    "di-tuyen.js": {
+      "sha256": "3b86ededdf95a2d4e766661b2c2a61b0c4eae3a12fe84962fb11c456a167ebea",
+      "bytes": 8291
+    },
+    "assets/bo-song-xa.png": {
+      "sha256": "6970a8ed6c531d2d6cf24fb9992ecead4404976bc7b62595a9a8946bc0dbccee",
+      "bytes": 2177940
+    },
+    "assets/nha-long.png": {
+      "sha256": "5658cb0d2e3754f425627e297e2c6890a2868fcac103252761f69e4274bfbca3",
+      "bytes": 1980223
+    }
+  },
+  "acceptanceSceneFiles": {
+    "tuyen-can-tho.html": {
+      "sha256": "f948c17ae2e34b78c6e82e17897e671e2872e8644905946211b7c453255f6aca",
+      "bytes": 5463
+    },
+    "bo-cuc.js": {
+      "sha256": "add8ceecdbde7571c9a2f2640983ff0f9d31236e40735f59d6e752dcb4eec996",
+      "bytes": 4648
+    },
+    "ve-canh.js": {
+      "sha256": "fc35a11865993b0efb92a4bfd74f372b37fa7517a0d279bc6f034ed6d1686bbc",
+      "bytes": 24679
+    },
+    "di-tuyen.js": {
+      "sha256": "3b86ededdf95a2d4e766661b2c2a61b0c4eae3a12fe84962fb11c456a167ebea",
+      "bytes": 8291
+    },
+    "assets/bo-song-xa.png": {
+      "sha256": "6970a8ed6c531d2d6cf24fb9992ecead4404976bc7b62595a9a8946bc0dbccee",
+      "bytes": 2177940
+    },
+    "assets/nha-long.png": {
+      "sha256": "5658cb0d2e3754f425627e297e2c6890a2868fcac103252761f69e4274bfbca3",
+      "bytes": 1980223
+    }
+  },
+  "geometry": {
+    "sampleCount": 1584,
+    "paths": [
+      {
+        "name": "Bike at home to the parking stand and back",
+        "bike": true,
+        "route": [
+          [
+            13.55,
+            0.47
+          ],
+          [
+            13.55,
+            2
+          ],
+          [
+            34.7,
+            2
+          ],
+          [
+            34.7,
+            -0.64
+          ],
+          [
+            34.7,
+            2
+          ],
+          [
+            10.15,
+            2
+          ],
+          [
+            10.15,
+            -0.71
+          ]
+        ]
+      },
+      {
+        "name": "Walking from home via crossing to flower stall and pier",
+        "bike": false,
+        "route": [
+          [
+            10.15,
+            -0.78
+          ],
+          [
+            10.15,
+            2
+          ],
+          [
+            47.6,
+            2
+          ],
+          [
+            47.6,
+            -2.25
+          ],
+          [
+            62.25,
+            -2.25
+          ],
+          [
+            62.25,
+            -3.25
+          ],
+          [
+            62.25,
+            -2.25
+          ],
+          [
+            96.4,
+            -2.25
+          ],
+          [
+            96.4,
+            -8.1
+          ]
+        ]
+      }
+    ],
+    "fit": {
+      "acrossOnFoot": true,
+      "acrossWithBike": false,
+      "insideStall": false,
+      "pastLanding": false,
+      "offRampSide": false
+    },
+    "elevations": {
+      "threshold": 0.15,
+      "street": 0,
+      "upperRamp": 0,
+      "lowerRamp": -0.24,
+      "pier": -0.24
+    },
+    "lights": [
+      {
+        "name": "hiên",
+        "anchor": [
+          506.52000000000004,
+          534.39234375
+        ]
+      },
+      {
+        "name": "phố",
+        "anchor": [
+          1263.6,
+          518.45390625
+        ]
+      },
+      {
+        "name": "gửi-xe",
+        "anchor": [
+          1736.1,
+          492.70687499999997
+        ]
+      },
+      {
+        "name": "qua-đường",
+        "anchor": [
+          2462.4,
+          524.4825000000001
+        ]
+      },
+      {
+        "name": "sạp-cúc",
+        "anchor": [
+          3361.5,
+          442.03125
+        ]
+      },
+      {
+        "name": "mặt-nhà-lồng-trái",
+        "anchor": [
+          3623.3999999999996,
+          367.22015625
+        ]
+      },
+      {
+        "name": "mặt-nhà-lồng-phải",
+        "anchor": [
+          4012.2,
+          367.22015625
+        ]
+      },
+      {
+        "name": "góc-kè",
+        "anchor": [
+          4671,
+          350.57296875
+        ]
+      },
+      {
+        "name": "đầu-dốc",
+        "anchor": [
+          5025.24,
+          347.55656250000004
+        ]
+      },
+      {
+        "name": "sàn-bến",
+        "anchor": [
+          5355.72,
+          313.61249999999995
+        ]
+      }
+    ]
+  },
+  "sceneCheck": {
+    "status": "VALID",
+    "scope": "declared_2d_contract",
+    "errors": [],
+    "counts": {
+      "actors": 1,
+      "rooms": 1,
+      "portals": 0,
+      "actions": 0
+    },
+    "limitations": [
+      "Does not measure pixels or inspect rendering",
+      "Does not prove narrative, animation, device or player acceptance"
+    ],
+    "lightSourceCount": 10
+  },
+  "verifiedVideo": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "format": {
+      "duration": "87.583333"
+    }
+  },
+  "runs": [
+    {
+      "mode": "bike",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "chrome": "158.0.8127.108",
+      "offline": true,
+      "warnings": [],
+      "activeSeconds": 87.88,
+      "controls": "keyboard except visual controls, no injected coordinates",
+      "journey": [
+        {
+          "step": "Xuất phát",
+          "x": 10.15,
+          "d": -0.46,
+          "z": 0.15,
+          "moving": false,
+          "camX": 0,
+          "panY": 0,
+          "zoom": 1,
+          "night": false,
+          "bike": "home",
+          "flower": false,
+          "stage": "out",
+          "screen": "Hiên nhà",
+          "caption": "Ghé chợ hoa bên bến",
+          "action": null,
+          "time": 961
+        },
+        {
+          "step": "Giới hạn xe trước vạch sang đường",
+          "x": 43.531,
+          "d": 2.027,
+          "z": 0,
+          "moving": false,
+          "camX": 1448.283,
+          "panY": 0,
+          "zoom": 1,
+          "night": false,
+          "bike": "withPlayer",
+          "flower": false,
+          "stage": "out",
+          "screen": "Phố ven sông",
+          "caption": "Gửi xe trước lối sang chợ",
+          "action": null,
+          "time": 14164
+        },
+        {
+          "step": "Gửi xe",
+          "x": 34.647,
+          "d": -0.669,
+          "z": 0,
+          "moving": false,
+          "camX": 968.533,
+          "panY": 0,
+          "zoom": 1,
+          "night": false,
+          "bike": "parked",
+          "flower": false,
+          "stage": "out",
+          "screen": "Bãi gửi xe",
+          "caption": "Ghé chợ hoa bên bến",
+          "action": "take",
+          "time": 18455
+        },
+        {
+          "step": "Qua vạch sang đường vào phố đi bộ",
+          "x": 47.47,
+          "d": -2.333,
+          "z": 0,
+          "moving": false,
+          "camX": 1660.964,
+          "panY": 0,
+          "zoom": 1,
+          "night": false,
+          "bike": "parked",
+          "flower": false,
+          "stage": "out",
+          "screen": "Lối ven sông",
+          "caption": "Ghé chợ hoa bên bến",
+          "action": null,
+          "time": 26027
+        },
+        {
+          "step": "Giới hạn mặt sạp",
+          "x": 62.268,
+          "d": -3.84,
+          "z": 0,
+          "moving": false,
+          "camX": 2460.072,
+          "panY": 19.476,
+          "zoom": 1,
+          "night": false,
+          "bike": "parked",
+          "flower": false,
+          "stage": "out",
+          "screen": "Chợ hoa",
+          "caption": "Ghé chợ hoa bên bến",
+          "action": "flower",
+          "time": 32083
+        },
+        {
+          "step": "Nhận chậu cúc",
+          "x": 62.268,
+          "d": -3.228,
+          "z": 0,
+          "moving": false,
+          "camX": 2460.072,
+          "panY": 5.482,
+          "zoom": 1,
+          "night": true,
+          "bike": "parked",
+          "flower": true,
+          "stage": "deliver",
+          "screen": "Chợ hoa",
+          "caption": "Mang chậu cúc ra bến",
+          "action": null,
+          "time": 34171
+        },
+        {
+          "step": "Nhìn rộng cùng điểm đứng",
+          "x": 62.268,
+          "d": -3.228,
+          "z": 0,
+          "moving": false,
+          "camX": 2288.186,
+          "panY": 5.482,
+          "zoom": 0.84,
+          "night": true,
+          "bike": "parked",
+          "flower": true,
+          "stage": "deliver",
+          "screen": "Chợ hoa",
+          "caption": "Mang chậu cúc ra bến",
+          "action": null,
+          "time": 34262
+        },
+        {
+          "step": "Giới hạn sàn bến trước mặt nước",
+          "x": 96.452,
+          "d": -9.325,
+          "z": -0.24,
+          "moving": false,
+          "camX": 3762.286,
+          "panY": 145,
+          "zoom": 0.84,
+          "night": true,
+          "bike": "parked",
+          "flower": true,
+          "stage": "deliver",
+          "screen": "Bến sông",
+          "caption": "Mang chậu cúc ra bến",
+          "action": null,
+          "time": 50076
+        },
+        {
+          "step": "Giao chậu cúc",
+          "x": 96.452,
+          "d": -8.061,
+          "z": -0.24,
+          "moving": false,
+          "camX": 4128,
+          "panY": 121.475,
+          "zoom": 1,
+          "night": true,
+          "bike": "parked",
+          "flower": false,
+          "stage": "back",
+          "screen": "Bến sông",
+          "caption": "Lấy xe rồi về hiên nhà",
+          "action": null,
+          "time": 51970
+        },
+        {
+          "step": "Lấy lại xe đã gửi",
+          "x": 34.684,
+          "d": -0.655,
+          "z": 0,
+          "moving": false,
+          "camX": 970.523,
+          "panY": 0,
+          "zoom": 1,
+          "night": true,
+          "bike": "withPlayer",
+          "flower": false,
+          "stage": "back",
+          "screen": "Bãi gửi xe",
+          "caption": "Trở về hiên nhà",
+          "action": "park",
+          "time": 79679
+        },
+        {
+          "step": "Hoàn thành ở hiên nhà",
+          "x": 10.132,
+          "d": -0.743,
+          "z": 0.15,
+          "moving": false,
+          "camX": 0,
+          "panY": 0,
+          "zoom": 1,
+          "night": true,
+          "bike": "home",
+          "flower": false,
+          "stage": "done",
+          "screen": "Hiên nhà",
+          "caption": "Đã giao chậu cúc và về nhà",
+          "action": null,
+          "time": 88048
+        }
+      ],
+      "captures": [
+        "01-hien-nha.jpg",
+        "02-bai-gui-xe.jpg",
+        "03-cho-hoa-chieu.jpg",
+        "04-cho-hoa-dem.jpg",
+        "05-cho-hoa-nhin-rong.jpg",
+        "06-ben-song-dem.jpg",
+        "07-so-do.jpg",
+        "08-ve-nha-dem.jpg"
+      ],
+      "captureStates": {
+        "01-hien-nha.jpg": {
+          "x": 10.15,
+          "d": -0.46,
+          "z": 0.15,
+          "moving": false,
+          "camX": 0,
+          "panY": 0,
+          "zoom": 1,
+          "night": false,
+          "bike": "home",
+          "flower": false,
+          "stage": "out",
+          "screen": "Hiên nhà",
+          "caption": "Ghé chợ hoa bên bến",
+          "action": null,
+          "time": 1727
+        },
+        "02-bai-gui-xe.jpg": {
+          "x": 34.64691499999996,
+          "d": -0.6686699999999937,
+          "z": 0,
+          "moving": false,
+          "camX": 968.5334099999976,
+          "panY": 0,
+          "zoom": 1,
+          "night": false,
+          "bike": "parked",
+          "flower": false,
+          "stage": "out",
+          "screen": "Bãi gửi xe",
+          "caption": "Ghé chợ hoa bên bến",
+          "action": "take",
+          "time": 19178
+        },
+        "03-cho-hoa-chieu.jpg": {
+          "x": 62.267999999999915,
+          "d": -3.2284050000000026,
+          "z": 0,
+          "moving": false,
+          "camX": 2460.071999999995,
+          "panY": 5.481720000000063,
+          "zoom": 1,
+          "night": false,
+          "bike": "parked",
+          "flower": false,
+          "stage": "out",
+          "screen": "Chợ hoa",
+          "caption": "Ghé chợ hoa bên bến",
+          "action": "flower",
+          "time": 33163
+        },
+        "04-cho-hoa-dem.jpg": {
+          "x": 62.267999999999915,
+          "d": -3.2284050000000026,
+          "z": 0,
+          "moving": false,
+          "camX": 2460.071999999995,
+          "panY": 5.481720000000063,
+          "zoom": 1,
+          "night": true,
+          "bike": "parked",
+          "flower": false,
+          "stage": "out",
+          "screen": "Chợ hoa",
+          "caption": "Ghé chợ hoa bên bến",
+          "action": "flower",
+          "time": 34011
+        },
+        "05-cho-hoa-nhin-rong.jpg": {
+          "x": 62.267999999999915,
+          "d": -3.2284050000000026,
+          "z": 0,
+          "moving": false,
+          "camX": 2288.186285714281,
+          "panY": 5.481720000000063,
+          "zoom": 0.84,
+          "night": true,
+          "bike": "parked",
+          "flower": true,
+          "stage": "deliver",
+          "screen": "Chợ hoa",
+          "caption": "Mang chậu cúc ra bến",
+          "action": null,
+          "time": 35020
+        },
+        "06-ben-song-dem.jpg": {
+          "x": 96.45173500000026,
+          "d": -8.06144999999997,
+          "z": -0.24,
+          "moving": false,
+          "camX": 4128,
+          "panY": 121.47479999999929,
+          "zoom": 1,
+          "night": true,
+          "bike": "parked",
+          "flower": true,
+          "stage": "deliver",
+          "screen": "Bến sông",
+          "caption": "Mang chậu cúc ra bến",
+          "action": "deliver",
+          "time": 51818
+        },
+        "07-so-do.jpg": {
+          "x": 96.45173500000026,
+          "d": -8.06144999999997,
+          "z": -0.24,
+          "moving": false,
+          "camX": 4128,
+          "panY": 121.47479999999929,
+          "zoom": 1,
+          "night": true,
+          "bike": "parked",
+          "flower": false,
+          "stage": "back",
+          "screen": "Bến sông",
+          "caption": "Lấy xe rồi về hiên nhà",
+          "action": null,
+          "time": 52958
+        },
+        "08-ve-nha-dem.jpg": {
+          "x": 10.131930000000418,
+          "d": -0.7434349999999813,
+          "z": 0.15,
+          "moving": false,
+          "camX": 0,
+          "panY": 0,
+          "zoom": 1,
+          "night": true,
+          "bike": "home",
+          "flower": false,
+          "stage": "done",
+          "screen": "Hiên nhà",
+          "caption": "Đã giao chậu cúc và về nhà",
+          "action": null,
+          "time": 88756
+        }
+      },
+      "framesCaptured": 715,
+      "recordedSeconds": 86.189
+    },
+    {
+      "mode": "foot",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "chrome": "158.0.8127.108",
+      "offline": true,
+      "warnings": [],
+      "activeSeconds": 69.08,
+      "controls": "keyboard except visual controls, no injected coordinates",
+      "journey": [
+        {
+          "step": "Xuất phát",
+          "x": 10.15,
+          "d": -0.46,
+          "z": 0.15,
+          "moving": false,
+          "camX": 0,
+          "panY": 0,
+          "zoom": 1,
+          "night": false,
+          "bike": "home",
+          "flower": false,
+          "stage": "out",
+          "screen": "Hiên nhà",
+          "caption": "Ghé chợ hoa bên bến",
+          "action": null,
+          "time": 998
+        },
+        {
+          "step": "Qua vạch sang đường vào phố đi bộ",
+          "x": 47.473,
+          "d": -2.298,
+          "z": 0,
+          "moving": false,
+          "camX": 1661.161,
+          "panY": 0,
+          "zoom": 1,
+          "night": false,
+          "bike": "home",
+          "flower": false,
+          "stage": "out",
+          "screen": "Lối ven sông",
+          "caption": "Ghé chợ hoa bên bến",
+          "action": null,
+          "time": 16275
+        },
+        {
+          "step": "Nhận chậu cúc",
+          "x": 62.296,
+          "d": -3.265,
+          "z": 0,
+          "moving": false,
+          "camX": 2461.388,
+          "panY": 5.547,
+          "zoom": 1,
+          "night": false,
+          "bike": "home",
+          "flower": true,
+          "stage": "deliver",
+          "screen": "Chợ hoa",
+          "caption": "Mang chậu cúc ra bến",
+          "action": null,
+          "time": 22099
+        },
+        {
+          "step": "Giao chậu cúc",
+          "x": 96.478,
+          "d": -8.157,
+          "z": -0.24,
+          "moving": false,
+          "camX": 4128,
+          "panY": 122.51,
+          "zoom": 1,
+          "night": false,
+          "bike": "home",
+          "flower": false,
+          "stage": "back",
+          "screen": "Bến sông",
+          "caption": "Trở về hiên nhà",
+          "action": null,
+          "time": 36091
+        },
+        {
+          "step": "Hoàn thành ở hiên nhà",
+          "x": 10.118,
+          "d": -0.699,
+          "z": 0.15,
+          "moving": false,
+          "camX": 0,
+          "panY": 0,
+          "zoom": 1,
+          "night": false,
+          "bike": "home",
+          "flower": false,
+          "stage": "done",
+          "screen": "Hiên nhà",
+          "caption": "Đã giao chậu cúc và về nhà",
+          "action": null,
+          "time": 70031
+        }
+      ],
+      "captures": [],
+      "captureStates": {},
+      "framesCaptured": 0
+    }
+  ],
+  "evidenceFiles": {
+    "01-hien-nha.jpg": {
+      "sha256": "15c6520ebf9f613bf9d08dccd300b4fbd7f11d0392e3c0faac465bc481f907b7",
+      "bytes": 255607
+    },
+    "02-bai-gui-xe.jpg": {
+      "sha256": "36dc80dbb7de323582b5da22a8f9156284c73a8cdc927d2fefcd1e76e9cc7535",
+      "bytes": 255832
+    },
+    "03-cho-hoa-chieu.jpg": {
+      "sha256": "51e2108d0e175180c62ee22487ae307dba9ac00bccbfae4e193e1b534a31ee95",
+      "bytes": 290125
+    },
+    "04-cho-hoa-dem.jpg": {
+      "sha256": "8c272341065ead054bd7dc50169319189da4c93dfbed8232788aaeefe7afeb03",
+      "bytes": 150606
+    },
+    "05-cho-hoa-nhin-rong.jpg": {
+      "sha256": "ed30e2985f0f63de4c48f3207d81feb29de82606c98986dc0eeaa9c75e9a4081",
+      "bytes": 143255
+    },
+    "06-ben-song-dem.jpg": {
+      "sha256": "c670f8141b387263f6d39208ca018ebf23c783aacf6e79319135ea18a125f1fe",
+      "bytes": 140889
+    },
+    "07-so-do.jpg": {
+      "sha256": "521daee6abded7cd6e24db5d73395e27fdc07336b83fa4119424a72750dcb5bc",
+      "bytes": 85643
+    },
+    "08-ve-nha-dem.jpg": {
+      "sha256": "bac04cfa1e9450fe3a47ec9c2fb9e673f22cb2e751920f4de34e911f3c9bec62",
+      "bytes": 146979
+    },
+    "tuyen-di-va-ve.mp4": {
+      "sha256": "7d72c4cbeb0210426c66294774eb7919bdc54a32edb9e877b3dacec636d75c9b",
+      "bytes": 5726365
+    },
+    "09-cho-hoa-chieu-2026-12-08.jpg": {
+      "sha256": "149fbdc5eeec50dcc79bcd01dc786a53aee05e75599148bbc11301dddb7bf2c8",
+      "bytes": 224143
+    },
+    "10-cho-hoa-dem-2026-12-08.jpg": {
+      "sha256": "5466f4287bc6cece6af3fecd4754b8cf7d96de69aee59d0fb8c874f91030d46e",
+      "bytes": 139911
+    },
+    "11-ben-chieu-2026-12-08.jpg": {
+      "sha256": "47aabe8ab934f8bc92c18c8af4e80864c52936ea08d83f1393e21cfea001a45b",
+      "bytes": 206398
+    },
+    "12-ben-dem-2026-12-08.jpg": {
+      "sha256": "fd905e0f8cb9526be818d4983a63c61d40da899b72d4fc6410365e60abfe7566",
+      "bytes": 131595
+    }
+  },
+  "revision20261208": {
+    "date": "2026-12-08",
+    "chrome": "158.0.8127.108",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "offline": true,
+    "remoteRequestCount": 0,
+    "controls": "CDP keyboard WASD and F, plus the on-page night button. Coordinates were read from the running page. They were not written into the player. Source files were not patched.",
+    "nodeCheck": [
+      "bo-cuc.js",
+      "ve-canh.js",
+      "di-tuyen.js"
+    ],
+    "labelNotes": [
+      "Phố ven sông at the bike stop (x=43.513, d=2.227) is the street before the crossing, not the dock.",
+      "Bến sông also appears on the ramp before the deck. The dock check is the Giao chậu cúc action, inside 1.16 m of (96.40, -8.10)."
+    ],
+    "bike": {
+      "completed": true,
+      "reachedDock": true,
+      "parkedAt": {
+        "x": 34.723,
+        "d": -0.905,
+        "bike": "parked"
+      },
+      "delivered": {
+        "x": 96.472,
+        "d": -7.953,
+        "z": -0.24,
+        "stage": "back",
+        "flower": false
+      },
+      "retrievedBike": {
+        "x": 34.721,
+        "d": -0.678,
+        "bike": "withPlayer"
+      },
+      "finished": {
+        "x": 10.043,
+        "d": -0.717,
+        "z": 0.15,
+        "stage": "done",
+        "bike": "home",
+        "screen": "Hiên nhà"
+      }
+    },
+    "foot": {
+      "completed": true,
+      "reachedDock": true,
+      "bikeStayedHome": true,
+      "delivered": {
+        "x": 96.392,
+        "d": -8.421,
+        "z": -0.24,
+        "action": "deliver",
+        "stageAfter": "back"
+      },
+      "finished": {
+        "x": 10.147,
+        "d": -0.802,
+        "z": 0.15,
+        "stage": "done",
+        "bike": "home",
+        "screen": "Hiên nhà"
+      }
+    },
+    "boundaries": {
+      "bikeBeforeCrossing": {
+        "held": true,
+        "x": 43.513,
+        "d": 2.227,
+        "screen": "Phố ven sông",
+        "limitX": 43.55
+      },
+      "insideStall": {
+        "entered": false,
+        "x": 62.268,
+        "d": -3.833,
+        "obstacleEdgeD": -4.08
+      },
+      "offRampSide": {
+        "leftRamp": false,
+        "x": 93.39,
+        "d": -6.591,
+        "z": -0.127,
+        "rampMinX": 93.12,
+        "screen": "Bến sông",
+        "note": "Label is the ramp, not the dock. action was null."
+      },
+      "pastLanding": {
+        "leftPier": false,
+        "x": 96.472,
+        "d": -9.282,
+        "z": -0.24,
+        "pierMinD": -9.55
+      }
+    },
+    "ramp": {
+      "down": [
+        {
+          "d": -5.34,
+          "z": 0
+        },
+        {
+          "d": -6.591,
+          "z": -0.127
+        },
+        {
+          "d": -8.221,
+          "z": -0.24
+        }
+      ],
+      "up": [
+        {
+          "d": -6.573,
+          "z": -0.125
+        },
+        {
+          "d": -2.185,
+          "z": 0
+        }
+      ],
+      "footDownUp": [
+        {
+          "d": -6.673,
+          "z": -0.138
+        },
+        {
+          "d": -8.421,
+          "z": -0.24
+        },
+        {
+          "d": -1.955,
+          "z": 0
+        }
+      ]
+    },
+    "shots": [
+      {
+        "file": "09-cho-hoa-chieu-2026-12-08.jpg",
+        "x": 62.268,
+        "d": -3.332,
+        "night": false,
+        "zoom": 1,
+        "screen": "Chợ hoa",
+        "action": "flower",
+        "bike": "parked",
+        "flower": false
+      },
+      {
+        "file": "10-cho-hoa-dem-2026-12-08.jpg",
+        "x": 62.268,
+        "d": -3.332,
+        "night": true,
+        "zoom": 1,
+        "screen": "Chợ hoa",
+        "action": "flower",
+        "bike": "parked",
+        "flower": false
+      },
+      {
+        "file": "11-ben-chieu-2026-12-08.jpg",
+        "x": 96.472,
+        "d": -8.221,
+        "z": -0.24,
+        "night": false,
+        "zoom": 1,
+        "screen": "Bến sông",
+        "action": "deliver",
+        "bike": "parked",
+        "flower": true
+      },
+      {
+        "file": "12-ben-dem-2026-12-08.jpg",
+        "x": 96.472,
+        "d": -8.221,
+        "z": -0.24,
+        "night": true,
+        "zoom": 1,
+        "screen": "Bến sông",
+        "action": "deliver",
+        "bike": "parked",
+        "flower": true
+      }
+    ]
+  }
+}

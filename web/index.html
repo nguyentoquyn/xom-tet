@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140e12">
+<meta name="description" content="Xây nhà, đi chợ và ăn Tết cùng bạn bè trong Xóm Tết Ơi!">
+<title>Xóm Tết Ơi!</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/play-screen.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<main class="game-screen" aria-label="Xóm Tết Ơi!">
+  <div class="world-viewport" id="world-viewport">
+  <div class="map" id="map" tabindex="0" aria-label="Hẻm Hoa Mai. Chạm vào đất hoặc dùng phím mũi tên để đi bộ.">
+    <canvas id="world-distance" class="world-distance" aria-hidden="true" hidden></canvas>
+    <canvas id="scene-details" class="scene-details" aria-hidden="true"></canvas>
+    <canvas id="world-shadows" class="world-shadows" aria-hidden="true"></canvas>
+    <canvas id="weather-ground" class="weather-ground" aria-hidden="true"></canvas>
+    <canvas id="world-ambient" class="world-ambient" aria-hidden="true"></canvas>
+    <button class="pin pin-market" data-zone="market" aria-label="Chợ Tết"><svg class="ui-icon" aria-hidden="true"><use href="/ui-icons.svg#basket"/></svg><span>Chợ Tết</span></button>
+    <button class="pin pin-festival" data-zone="festival" aria-label="Sân đình"><svg class="ui-icon" aria-hidden="true"><use href="/ui-icons.svg#lantern"/></svg><span>Sân đình</span></button>
+    <button class="pin pin-gather" data-zone="gather" aria-label="Bãi gỗ và đá"><svg class="ui-icon" aria-hidden="true"><use href="/ui-icons.svg#wood"/></svg><span>Bãi gỗ &amp; đá</span></button>
+    <button class="pin pin-home" data-zone="home" aria-label="Nhà của bạn"><svg class="ui-icon" aria-hidden="true"><use href="/ui-icons.svg#house"/></svg><span id="home-pin">Nhà của bạn</span></button>
+    <canvas id="house-art" role="img" aria-label="Mẫu nhà trên lô đất"></canvas>
+    <div id="map-decor"></div>
+    <div id="scene-props" aria-hidden="true"></div>
+    <div id="tour-stops"></div>
+    <div id="tour-visitors"></div>
+    <div id="actors"></div>
+    <div id="destination" class="destination" hidden></div>
+    <div class="world-light" aria-hidden="true"></div>
+    <canvas id="weather-air" class="weather-air" aria-hidden="true"></canvas>
+  </div>
+  <canvas class="wrap-capture" id="wrap-capture" aria-hidden="true" hidden></canvas>
+  <div class="viewport-shade" aria-hidden="true"></div>
+  </div>
+
+  <div class="game-hud">
+    <header class="game-top">
+      <div class="game-locale">
+        <span id="territory-label">QUẢNG NGÃI · ĐỒNG BẰNG</span>
+        <strong id="locale">Xóm ven ruộng</strong>
+        <small id="location-context"></small>
+      </div>
+      <div class="game-tools">
+        <button type="button" id="weather-hud" class="weather-hud" data-op="weatherOpen" aria-label="Thời tiết và giờ trong game"><span aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="/ui-icons.svg#sun"/></svg></span><b>Trời quang</b><time>09:18</time></button>
+        <div class="hud-wallet" aria-label="Ví Xu Tết"><span aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="/ui-icons.svg#coin"/></svg></span><b id="wallet">100.000</b><small>xu</small></div>
+        <button id="room-button" type="button" class="hud-profile" data-tab="room" aria-label="Xóm và lời mời">
+          <span class="profile-portrait"><canvas id="profile-look" aria-hidden="true"></canvas></span>
+          <span class="profile-info"><b id="profile-name">Xóm Tết Ơi!</b><small id="room-status">Vào xóm</small></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="game-intro" id="game-intro">
+      <p>Quảng Ngãi</p>
+      <h1>Xóm Tết Ơi!</h1>
+      <button type="button" class="primary" data-tab="room" id="start-game">Bắt đầu chơi</button>
+    </div>
+    <button type="button" id="house-exit" data-op="exitQuick" hidden><svg class="ui-icon" aria-hidden="true"><use href="/ui-icons.svg#door"/></svg> Ra sân</button>
+    <section id="destination-card" class="destination-card" aria-label="Điểm du lịch" hidden></section>
+    <div id="nearby-actions" class="nearby-actions" hidden>
+      <button type="button" data-op="interact" id="interaction-hint" class="interaction-hint" hidden><span></span><kbd>F</kbd></button>
+      <button type="button" id="dismount" data-op="dismount" hidden>Xuống xe</button>
+    </div>
+    <aside class="sidebar" id="sidebar" aria-label="Tương tác trong xóm" hidden></aside>
+
+    <footer class="game-bottom">
+      <div class="game-help" id="game-help" hidden><span>Nhấp hoặc chạm đất để đi</span><kbd>W A S D</kbd></div>
+      <nav class="game-dock" id="game-dock" aria-label="Điều khiển game" hidden>
+        <button type="button" data-op="homeQuick"><svg class="ui-icon" aria-hidden="true"><use href="/ui-icons.svg#house"/></svg><span>Nhà</span></button>
+        <button type="button" data-tab="places"><svg class="ui-icon" aria-hidden="true"><use href="/ui-icons.svg#sign"/></svg><span>Đi quanh</span></button>
+        <button type="button" data-tab="wardrobe"><svg class="ui-icon" aria-hidden="true"><use href="/ui-icons.svg#shirt"/></svg><span>Trang phục</span></button>
+        <button type="button" data-tab="chat"><svg class="ui-icon" aria-hidden="true"><use href="/ui-icons.svg#chat"/></svg><span>Tin nhắn</span></button>
+        <button type="button" data-tab="more"><svg class="ui-icon" aria-hidden="true"><use href="/ui-icons.svg#more"/></svg><span>Thêm</span><b id="unread" hidden></b></button>
+      </nav>
+      <div class="world-tools" id="world-tools" hidden>
+        <button class="game-minimap" id="game-minimap" type="button" data-tab="places" aria-label="Địa điểm quanh đây"><i></i></button>
+        <div class="tool-row">
+          <button id="view-mode" type="button" data-op="viewMode" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="/ui-icons.svg#zoom"/></svg><span>Nhìn rộng</span></button>
+          <button class="atlas-launch" type="button" data-op="atlasOpen"><svg class="ui-icon" aria-hidden="true"><use href="/ui-icons.svg#map"/></svg><span>Bản đồ Việt Nam</span></button>
+        </div>
+      </div>
+    </footer>
+  </div>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+<dialog id="atlas-dialog" aria-labelledby="atlas-title"></dialog>
+<dialog id="modal" aria-label="Hộp thoại trong xóm"></dialog>
+<noscript>Bật JavaScript để chơi Xóm Tết Ơi!</noscript>
+</body>
+</html>

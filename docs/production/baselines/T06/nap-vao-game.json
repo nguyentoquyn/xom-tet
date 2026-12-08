@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Asia/Saigon",
+  "task": "T06. Đóng lưới spritesheet vào người trên map bằng canvas nướng lúc chạy. Không có file PNG, không có atlas JSON, không có lệnh loader của Phaser.",
+  "bundle": "dist/server/index.js",
+  "bundleSha256": "8f82acb75141e61419081a5b8408ea4ae8faea9c83c7da89dc2c5d667ffc5669",
+  "notClaimed": "Không khai p95 ≤ 20 ms. Không khóa 60 Hz. Không đổi type: Phaser.AUTO. Cửa sai số 2 px chưa nghiệm.",
+  "nodeCheck": {
+    "web/walker-sheet.js": 0,
+    "web/sprite-view.js": 0
+  },
+  "machine": {
+    "browser": "Chrome/158.0.8127.108",
+    "mode": "windowed",
+    "headless": false,
+    "profile": "Thư mục tạm. Tab mới bằng PUT /json/new.",
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "devicePixelRatio": 1.25,
+    "screenCSS": [2048, 1152],
+    "inner": [1387, 807],
+    "scene": "51-plain-0",
+    "renderer": "phaser-webgl",
+    "weather": "Trời quang",
+    "reducedMotion": false,
+    "avatars": 5,
+    "sheets": 5,
+    "bodyCanvas": 0,
+    "database": "TET_DB = %TEMP%\\xom-tet-t06.sqlite. Không ghi D:\\Game\\development\\Xom-Tet-Oi\\xom-tet.sqlite. LastWriteTime file thật vẫn 2026-12-07T23:55:55.6272519+07:00."
+  },
+  "grid": {
+    "sheet": [3216, 808],
+    "south00": {"direction": "south", "walking": false, "phase": 0, "x": 3, "y": 3, "ok": true},
+    "west23": {"direction": "west", "walking": true, "phase": 0.9583333333333334, "x": 3085, "y": 609, "ok": true}
+  },
+  "extrusion": {
+    "characterSheet": "Nữ, áo dài đỏ, 96 ô. Không có pixel mép alpha > 0: nét không chạm biên 128×196. Viền south-00 đủ 648 pixel mép, pixel extrusion sát mép khớp từng kênh kể cả alpha, lệch = 0. Trong ô vẫn có màu: 362 mẫu nội thất alpha > 0.",
+    "whenEdgeHasColor": {
+      "how": "stampCell là hàm bakeSheet dùng để lặp mép. Ô thử không vẽ vào sheet nhân vật.",
+      "edge": [200, 30, 40, 255],
+      "extrusion": [200, 30, 40, 255],
+      "nonTransparent": true,
+      "also": "Mép phải [10,220,30,180] lặp đúng, gồm alpha 180. Mép trên [8,9,200,255] lặp đúng. Mép dưới alpha 0 vẫn alpha 0."
+    },
+    "scaleGate2px": "chưa nghiệm",
+    "scaleGateWhy": "Không đo cạnh đế hoặc đỉnh đã khai báo ở thước 1080p. Màn này là CSS 2048×1152, DPR 1,25. Không có ảnh đối chiếu."
+  },
+  "entry": {
+    "bakes": 5,
+    "cellPaints": 480,
+    "clear128": 480,
+    "draw128": 480,
+    "putSheet": 480,
+    "connectedPersonCanvasDraws": 0,
+    "note": "Năm cặp thân+áo, mỗi cặp 96 ô. clearRect và drawImage trên canvas tạm 128×196, putImageData lên sheet 3216×808. Canvas gắn trong .body = 0."
+  },
+  "standing10s": {
+    "ms": 10001,
+    "bakes": 0,
+    "personCanvasDraws": 0,
+    "cellPaints": 0,
+    "clear128": 0,
+    "draw128": 0,
+    "putSheet": 0,
+    "connectedClear128": 0,
+    "avatarLeft": "36% → 36%",
+    "playerBackgroundPositions": 1
+  },
+  "walking10s": {
+    "ms": 10003,
+    "bakes": 0,
+    "personCanvasDraws": 0,
+    "cellPaints": 0,
+    "clear128": 0,
+    "draw128": 0,
+    "putSheet": 0,
+    "connectedClear128": 0,
+    "avatarLeft": "36% → 41.3025%",
+    "playerBackgroundPositions": 42,
+    "note": "Đi ngang, background-position đổi giữa hàng east và west. Không gọi paintWalker thêm, không clearRect canvas 128×196."
+  },
+  "display": {
+    "element": "span.sheet",
+    "inlineTransform": "",
+    "personHeight": "1.8672"
+  }
+}

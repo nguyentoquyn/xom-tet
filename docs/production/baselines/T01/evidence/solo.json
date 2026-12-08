@@ -1,0 +1,164 @@
+{
+  "profile": "T01 - solo",
+  "steps": [
+    {
+      "step": "Tạo xóm",
+      "members": 1,
+      "coins": 100000
+    },
+    {
+      "step": "Chọc ghẹo Cô Hạnh",
+      "relations": {
+        "51:plain|me-hanh": -1
+      }
+    },
+    {
+      "step": "Xin lỗi NPC",
+      "previousLabel": "Hàng xóm · Hơi khó chịu",
+      "relations": {
+        "51:plain|me-hanh": 1
+      }
+    },
+    {
+      "step": "Bãi nguyên liệu",
+      "log": 16,
+      "stone": 8
+    },
+    {
+      "step": "Xẻ gỗ và mua vật liệu",
+      "coins": 57000,
+      "inventory": {
+        "log": 0,
+        "wood": 16,
+        "stone": 8,
+        "mortar": 1,
+        "nails": 1,
+        "tiles": 1,
+        "lantern": 1,
+        "apricot": 0,
+        "table": 0
+      }
+    },
+    {
+      "step": "Giao giỏ quà ở sân đình",
+      "coins": 61000,
+      "reward": 4000
+    },
+    {
+      "step": "Hoàn thành nhà, đặt đèn lồng, thay áo",
+      "house": {
+        "stage": 4,
+        "plan": "rural",
+        "roof": 7,
+        "decor": {
+          "0": "lantern"
+        },
+        "homeKey": "51:plain",
+        "open": true
+      },
+      "look": {
+        "body": "female",
+        "outfit": "ao-dai-jade"
+      }
+    },
+    {
+      "step": "Atlas → Cần Thơ",
+      "provinceOptions": 34,
+      "selected": "Cần Thơ",
+      "scene": "92-plain-0",
+      "renderer": "phaser-webgl",
+      "weather": "clear",
+      "title": "Xóm bờ nước",
+      "hud": "☀\nTrời quang\n11:36",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "npc": 4,
+      "terrain": [
+        1600,
+        900
+      ]
+    },
+    {
+      "step": "Vào nhà và tắt đèn",
+      "objects": {
+        "lamp": false,
+        "door": false,
+        "chest": false,
+        "chair": 0,
+        "tea": 0
+      }
+    },
+    {
+      "step": "Kết quả giao hữu tray",
+      "seats": 1,
+      "score": 105,
+      "ui": "Đã giao mâm · 5 món còn nguyên",
+      "coins": 61000
+    },
+    {
+      "step": "Kết quả giao hữu market",
+      "seats": 1,
+      "score": 68500,
+      "ui": "Tiền dư 18.500",
+      "coins": 61000
+    },
+    {
+      "step": "Kết quả giao hữu wishes",
+      "seats": 1,
+      "score": 1,
+      "ui": "1 phiếu",
+      "coins": 61000
+    },
+    {
+      "step": "Ván góp Xu một ghế",
+      "message": "Ván góp xu cần ít nhất hai người.",
+      "balanceInLobby": 56000
+    },
+    {
+      "step": "Khởi động lại Chrome và Node",
+      "samePlayer": true,
+      "identicalProjection": true,
+      "fields": [
+        "players",
+        "coins",
+        "inventory",
+        "house",
+        "look",
+        "location",
+        "section",
+        "zone",
+        "xy",
+        "inside",
+        "roomObjects",
+        "relations",
+        "delivery",
+        "memories",
+        "match"
+      ]
+    },
+    {
+      "step": "Hủy ván sau khi mở lại",
+      "afterRefund": 61000,
+      "members": 1
+    },
+    {
+      "step": "Hồ sơ trình duyệt trống",
+      "screen": "Bắt đầu chơi",
+      "automaticallyResumed": false
+    },
+    {
+      "step": "Save kiểu cũ dựng lại",
+      "stage": 2,
+      "coins": 31500,
+      "revisionDelta": 1
+    },
+    {
+      "step": "Mở lại bản lưu đã chuyển đổi",
+      "identicalProjection": true
+    }
+  ],
+  "unexpectedErrors": []
+}
